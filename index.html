@@ -110,6 +110,12 @@
       background: rgba(16, 185, 129, 0.1);
     }
 
+    .badge.warn {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
     .dot {
       width: 8px;
       height: 8px;
@@ -523,6 +529,78 @@
       border-radius: 999px;
     }
 
+    /* TEMPO / BPM KARAOKE BOX */
+    .bpm-box {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bpm-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bpm-readout {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bpm-pill {
+      font-family: monospace;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #07101f;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+    }
+
+    .bpm-btn-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .bpm-btn-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .bpm-step-btn {
+      background: #0f172a;
+      border: 1px solid #2b3c5e;
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+
+    .bpm-step-btn:hover {
+      border-color: #38bdf8;
+      background: #172544;
+    }
+
+    .bpm-step-btn.tap {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #60a5fa;
+    }
+
     /* AUTO FX & EQ PRESETS BOX */
     .fx-preset-box {
       background: var(--bg-card);
@@ -672,6 +750,10 @@
     .input-box:focus { border-color: var(--blue-primary); }
 
     .yt-now-playing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.78rem;
       font-weight: 700;
       color: #38bdf8;
@@ -680,9 +762,31 @@
       border-radius: 8px;
       padding: 6px 10px;
       margin-bottom: 8px;
+    }
+
+    .yt-now-title {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .yt-fx-status {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .yt-fx-status.direct {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
     }
 
     .yt-player-wrap {
@@ -1121,6 +1225,32 @@
           </div>
         </div>
 
+        <!-- KONTROL TEMPO / BPM KARAOKE (YOUTUBE + DECK A/B) -->
+        <div class="bpm-box">
+          <div class="bpm-header">
+            <span style="font-size:0.78rem;font-weight:800;color:#38bdf8;">⏱️ TEMPO &amp; BPM KARAOKE (YOUTUBE + DECK)</span>
+            <div class="bpm-readout">
+              <span id="bpmCurrentDisplay" class="bpm-pill">120 BPM (100%)</span>
+              <span style="font-size:0.68rem;color:#6ee7b7;font-weight:700;">🔒 Pitch-Lock ON</span>
+            </div>
+          </div>
+
+          <div class="bpm-btn-row">
+            <button class="bpm-step-btn" onclick="adjustTempoByBpm(-5)">⏪ -5 BPM</button>
+            <button class="bpm-step-btn" onclick="adjustTempoByBpm(-1)">◀ -1 BPM</button>
+            <button class="bpm-step-btn" onclick="resetTempoBpm()">🔄 100%</button>
+            <button class="bpm-step-btn" onclick="adjustTempoByBpm(1)">+1 BPM ▶</button>
+            <button class="bpm-step-btn" onclick="adjustTempoByBpm(5)">+5 BPM ⏩</button>
+            <button class="bpm-step-btn tap" onclick="handleTapBpm()" title="Ketuk berulang mengikuti irama lagu untuk hitung BPM">👆 TAP BPM</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:0.7rem;color:var(--text-muted);font-weight:700;">75%</span>
+            <input type="range" id="tempoSlider" min="0.75" max="1.25" step="0.01" value="1.00" />
+            <span style="font-size:0.7rem;color:var(--text-muted);font-weight:700;">125%</span>
+          </div>
+        </div>
+
         <!-- AUTO FX / EQ PRESETS & MASTER EQ -->
         <div class="fx-preset-box">
           <div class="fx-preset-header">
@@ -1245,10 +1375,14 @@
           <button class="mini-btn" onclick="quickKaraokeAppend()">+ Tambah Kata "Karaoke"</button>
           <button class="mini-btn" onclick="openYoutubeExternal()">↗ Buka Tab YouTube</button>
           <button class="mini-btn" onclick="toggleTheaterMode()">🖥️ Layar Penuh Lirik</button>
+          <button id="ytVocalCutBtn" class="mini-btn" onclick="toggleYoutubeVocalCut()" title="Kurangi vokal penyanyi asli di video YouTube">🎤 Vocal Cut YT: OFF</button>
         </div>
 
-        <div id="ytNowPlaying" class="yt-now-playing">
-          Status YT: Siap — pilih lagu di bawah atau tempel link YouTube
+        <div class="yt-now-playing">
+          <span id="ytNowPlaying" class="yt-now-title">Status YT: Siap — pilih lagu di bawah atau tempel link YouTube</span>
+          <span id="ytFxStatusBadge" class="yt-fx-status" onclick="toggleYoutubeFxBridge()" title="Klik untuk beralih antara WebAudio FX dan Direct YouTube">
+            🎛️ FX YT: WebAudio EQ
+          </span>
         </div>
 
         <div id="ytPlayerWrap" class="yt-player-wrap">
@@ -1258,6 +1392,9 @@
         </div>
         <button class="btn btn-red close-theater-btn" onclick="toggleTheaterMode()">✖ Tutup Layar Penuh</button>
 
+        <!-- Hidden CORS Audio Element untuk Memproses Suara YouTube ke WebAudio EQ -->
+        <audio id="ytStreamAudio" crossorigin="anonymous" preload="auto"></audio>
+
         <div class="yt-controls-bar">
           <div style="display:flex;gap:6px;">
             <button class="mini-btn" onclick="ytControl('play')">▶️ Play YT</button>
@@ -1266,7 +1403,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex:1;max-width:190px;">
             <span style="font-size:0.75rem;color:var(--text-muted)">Vol YT:</span>
-            <input type="range" id="ytVolSlider" min="0" max="100" value="85" />
+            <input type="range" id="ytVolSlider" min="0" max="120" value="95" />
           </div>
         </div>
 
@@ -1410,6 +1547,9 @@
         curTime = ytPlayer.getCurrentTime() || 0;
         const pState = ytPlayer.getPlayerState();
         isPlaying = forcedPlaying !== null ? forcedPlaying : pState === YT.PlayerState.PLAYING;
+      } else if (ytStreamActive && !ytStreamAudio.paused) {
+        curTime = ytStreamAudio.currentTime || 0;
+        isPlaying = forcedPlaying !== null ? forcedPlaying : true;
       } else {
         isPlaying = forcedPlaying !== null ? forcedPlaying : true;
       }
@@ -1419,6 +1559,7 @@
         title: currentYoutubeTitle || 'Karaoke Live',
         isPlaying,
         time: curTime,
+        rate: currentTempoRate,
         sentAt: Date.now()
       });
 
@@ -1464,7 +1605,7 @@
     });
 
     /* =========================================================
-       3. WEB AUDIO API ENGINE + AUTO FX PRESETS + AUTO LIMITER
+       3. WEB AUDIO API ENGINE + YOUTUBE FX BRIDGE + AUTO PRESETS
     ========================================================= */
     let audioCtx = null;
     let isAudioInit = false;
@@ -1472,12 +1613,15 @@
 
     const audioA = document.getElementById('audioA');
     const audioB = document.getElementById('audioB');
+    const ytStreamAudio = document.getElementById('ytStreamAudio');
 
     let nodes = {
       gainA: null,
       gainB: null,
+      gainYt: null,
       vocalCutA: null,
       vocalCutB: null,
+      vocalCutYt: null,
       eqLow: null,
       eqMid: null,
       eqHigh: null,
@@ -1607,12 +1751,16 @@
 
       const srcA = audioCtx.createMediaElementSource(audioA);
       const srcB = audioCtx.createMediaElementSource(audioB);
+      const srcYt = audioCtx.createMediaElementSource(ytStreamAudio);
 
       nodes.gainA = audioCtx.createGain();
       nodes.gainB = audioCtx.createGain();
+      nodes.gainYt = audioCtx.createGain();
+      nodes.gainYt.gain.value = parseInt(document.getElementById('ytVolSlider').value, 10) / 100;
 
       nodes.vocalCutA = createVocalRemoverChain(audioCtx, srcA, nodes.gainA);
       nodes.vocalCutB = createVocalRemoverChain(audioCtx, srcB, nodes.gainB);
+      nodes.vocalCutYt = createVocalRemoverChain(audioCtx, srcYt, nodes.gainYt);
 
       nodes.eqLow = audioCtx.createBiquadFilter();
       nodes.eqLow.type = 'lowshelf';
@@ -1649,14 +1797,17 @@
       nodes.analyser = audioCtx.createAnalyser();
       nodes.analyser.fftSize = 128;
 
+      // Deck A, Deck B, dan YouTube Stream semua masuk ke Master EQ & FX
       nodes.gainA.connect(nodes.eqLow);
       nodes.gainB.connect(nodes.eqLow);
+      nodes.gainYt.connect(nodes.eqLow);
+
       nodes.eqLow.connect(nodes.eqMid);
       nodes.eqMid.connect(nodes.eqHigh);
       nodes.eqHigh.connect(nodes.duckGain);
       nodes.duckGain.connect(nodes.compressor);
 
-      // Sound Deck masuk ke compressor -> masterGain agar bebas dari music ducking tapi tetap aman anti-clipping
+      // Sound Deck masuk langsung ke Compressor -> MasterGain
       nodes.sdGain.connect(nodes.compressor);
 
       nodes.compressor.connect(nodes.masterGain);
@@ -1672,7 +1823,7 @@
       }
 
       document.getElementById('audioBadge').classList.add('active');
-      document.getElementById('audioText').textContent = 'Audio Engine: AKTIF (WebAudio)';
+      document.getElementById('audioText').textContent = 'Audio Engine: AKTIF (WebAudio + YT FX)';
       requestWakeLock();
       drawVisualizer();
     }
@@ -1683,7 +1834,92 @@
     }, { once: true });
 
     /* =========================================================
-       4. SOUND DECK ENGINE (12 PADS: SYNTH + CUSTOM AUDIO + LOOP)
+       4. TEMPO & BPM KARAOKE ENGINE (PITCH-PRESERVED)
+    ========================================================= */
+    let baseBpm = 120;
+    let currentTempoRate = 1.0;
+    let tapTimestamps = [];
+
+    function applyPitchPreservation(mediaEl) {
+      if (!mediaEl) return;
+      if ('preservesPitch' in mediaEl) mediaEl.preservesPitch = true;
+      if ('mozPreservesPitch' in mediaEl) mediaEl.mozPreservesPitch = true;
+      if ('webkitPreservesPitch' in mediaEl) mediaEl.webkitPreservesPitch = true;
+    }
+
+    function setTempoRate(newRate, skipBroadcast = false) {
+      const clamped = Math.max(0.75, Math.min(1.25, Math.round(newRate * 100) / 100));
+      currentTempoRate = clamped;
+
+      const slider = document.getElementById('tempoSlider');
+      if (slider) slider.value = clamped.toFixed(2);
+
+      const effectiveBpm = Math.round(baseBpm * clamped);
+      const pct = Math.round(clamped * 100);
+      const display = document.getElementById('bpmCurrentDisplay');
+      if (display) {
+        display.textContent = `${effectiveBpm} BPM (${pct}%)`;
+      }
+
+      // 1. Terapkan ke Deck A & Deck B
+      [audioA, audioB, ytStreamAudio].forEach((el) => {
+        applyPitchPreservation(el);
+        el.playbackRate = clamped;
+      });
+
+      // 2. Terapkan ke YouTube IFrame Player
+      if (ytPlayer && ytApiReady && typeof ytPlayer.setPlaybackRate === 'function') {
+        try {
+          ytPlayer.setPlaybackRate(clamped);
+        } catch (e) {}
+      }
+
+      if (!skipBroadcast) {
+        broadcastYoutubeState();
+      }
+    }
+
+    function adjustTempoByBpm(deltaBpm) {
+      initAudioEngine();
+      const targetBpm = Math.max(60, Math.min(200, Math.round(baseBpm * currentTempoRate) + deltaBpm));
+      const newRate = targetBpm / baseBpm;
+      setTempoRate(newRate);
+    }
+
+    function resetTempoBpm() {
+      initAudioEngine();
+      setTempoRate(1.0);
+    }
+
+    function handleTapBpm() {
+      const now = performance.now();
+      if (tapTimestamps.length > 0 && now - tapTimestamps[tapTimestamps.length - 1] > 2500) {
+        tapTimestamps = [];
+      }
+      tapTimestamps.push(now);
+      if (tapTimestamps.length > 6) tapTimestamps.shift();
+
+      if (tapTimestamps.length >= 2) {
+        let totalDiff = 0;
+        for (let i = 1; i < tapTimestamps.length; i++) {
+          totalDiff += tapTimestamps[i] - tapTimestamps[i - 1];
+        }
+        const avgDiff = totalDiff / (tapTimestamps.length - 1);
+        const detectedBpm = Math.round(60000 / avgDiff);
+        if (detectedBpm >= 55 && detectedBpm <= 210) {
+          baseBpm = Math.round(detectedBpm / currentTempoRate);
+          setTempoRate(currentTempoRate, true);
+        }
+      }
+    }
+
+    document.getElementById('tempoSlider').addEventListener('input', (e) => {
+      initAudioEngine();
+      setTempoRate(parseFloat(e.target.value));
+    });
+
+    /* =========================================================
+       5. SOUND DECK ENGINE (12 PADS: SYNTH + CUSTOM AUDIO + LOOP)
     ========================================================= */
     const DEFAULT_SOUND_PADS = [
       { id: 0, key: '1', icon: '🔔', title: 'Ding / Bell', color: '#3b82f6', synth: 'chime', mode: 'oneshot', audioUrl: null },
@@ -1701,7 +1937,7 @@
     ];
 
     let soundPads = [];
-    let activeLoopAudios = {}; // padId -> { audio, timer }
+    let activeLoopAudios = {};
     let activeOneShotAudios = [];
     let sdAutoDuckEnabled = true;
     let sdDuckRestoreTimer = null;
@@ -1735,7 +1971,6 @@
         }));
         localStorage.setItem('pocketdj_sound_pads', JSON.stringify(serializable));
       } catch (e) {
-        // Jika DataURL melebihi kuota localStorage, simpan metadata tanpa DataURL
         const metaOnly = soundPads.map((p) => ({ title: p.title, mode: p.mode, audioUrl: null }));
         localStorage.setItem('pocketdj_sound_pads', JSON.stringify(metaOnly));
       }
@@ -1792,7 +2027,7 @@
       if (!sdAutoDuckEnabled || isTalkoverActive || !isAudioInit) return;
 
       nodes.duckGain.gain.setTargetAtTime(0.28, audioCtx.currentTime, 0.06);
-      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+      if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
         ytPlayer.setVolume(25);
       }
 
@@ -1800,8 +2035,8 @@
       sdDuckRestoreTimer = setTimeout(() => {
         if (!isTalkoverActive && isAudioInit) {
           nodes.duckGain.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.18);
-          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
-            ytPlayer.setVolume(parseInt(document.getElementById('ytVolSlider').value, 10));
+          if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            ytPlayer.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
           }
         }
       }, durationMs);
@@ -1820,7 +2055,6 @@
         setTimeout(() => padEl.classList.remove('firing'), 220);
       }
 
-      // Jika sedang looping, klik berikutnya akan menghentikan loop
       if (activeLoopAudios[padId]) {
         stopSingleLoopPad(padId);
         renderSoundDeckGrid();
@@ -1846,7 +2080,6 @@
         return;
       }
 
-      // Built-in WebAudio Synth SFX
       if (pad.mode === 'loop') {
         playSynthSfx(pad.synth);
         const intervalMs = pad.synth === 'applause' ? 1400 : 1200;
@@ -2024,7 +2257,6 @@
         gain.connect(dest);
         whiteNoise.start(now);
       } else if (type === 'badumtss') {
-        // Tom 1 -> Tom 2 -> Cymbal noise
         [160, 115].forEach((f, idx) => {
           const osc = audioCtx.createOscillator();
           const g = audioCtx.createGain();
@@ -2090,9 +2322,9 @@
     }
 
     /* =========================================================
-       5. MODE 1 DECK / 2 DECK / SOUND DECK SWITCHER
+       6. MODE 1 DECK / 2 DECK / SOUND DECK SWITCHER
     ========================================================= */
-    let deckMode = '2'; // '1', '2', atau 'sound'
+    let deckMode = '2';
     let queue = [];
     let currentQueueIndex = -1;
     let autoMixEnabled = true;
@@ -2216,6 +2448,8 @@
       const audio = targetDeck === 'A' ? audioA : audioB;
       document.getElementById(`title${targetDeck}`).textContent = item.title;
       audio.src = item.url;
+      applyPitchPreservation(audio);
+      audio.playbackRate = currentTempoRate;
       audio.load();
 
       if (autoPlay) {
@@ -2237,6 +2471,8 @@
       }
       if (audio.paused) {
         ytControl('pause');
+        applyPitchPreservation(audio);
+        audio.playbackRate = currentTempoRate;
         audio.play();
       } else {
         audio.pause();
@@ -2346,7 +2582,7 @@
     }
 
     /* =========================================================
-       6. MC TALKOVER & FADE STOP
+       7. MC TALKOVER & FADE STOP
     ========================================================= */
     function toggleTalkover() {
       initAudioEngine();
@@ -2356,8 +2592,8 @@
 
       nodes.duckGain.gain.setTargetAtTime(isTalkoverActive ? 0.18 : 1.0, audioCtx.currentTime, 0.12);
 
-      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
-        const normalYtVol = parseInt(document.getElementById('ytVolSlider').value, 10);
+      if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        const normalYtVol = Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10));
         ytPlayer.setVolume(isTalkoverActive ? 20 : normalYtVol);
       }
     }
@@ -2373,7 +2609,7 @@
         const t = Math.min((now - startTime) / duration, 1);
         const factor = 1 - t;
         nodes.duckGain.gain.setValueAtTime(startVol * factor, audioCtx.currentTime);
-        if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
           ytPlayer.setVolume(Math.round(startYtVol * factor));
         }
 
@@ -2385,8 +2621,8 @@
           ytControl('pause');
 
           nodes.duckGain.gain.setValueAtTime(isTalkoverActive ? 0.18 : 1.0, audioCtx.currentTime);
-          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
-            ytPlayer.setVolume(parseInt(document.getElementById('ytVolSlider').value, 10));
+          if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            ytPlayer.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
           }
         }
       }
@@ -2394,7 +2630,7 @@
     }
 
     /* =========================================================
-       7. MASTER EQ SLIDERS & VISUALIZER
+       8. MASTER EQ SLIDERS & VISUALIZER
     ========================================================= */
     document.getElementById('eqLow').addEventListener('input', (e) => {
       initAudioEngine();
@@ -2451,7 +2687,7 @@
     }
 
     /* =========================================================
-       8. PLAYLIST QUEUE MANAGEMENT & BACKUP
+       9. PLAYLIST QUEUE MANAGEMENT & BACKUP
     ========================================================= */
     document.getElementById('fileInput').addEventListener('change', (e) => {
       const files = Array.from(e.target.files);
@@ -2598,7 +2834,7 @@
     });
 
     /* =========================================================
-       9. YOUTUBE PLAYER (OPERATOR + SINGER SYNC)
+       10. YOUTUBE PLAYER + WEBAUDIO FX BRIDGE + SINGER SYNC
     ========================================================= */
     let ytPlayer = null;
     let ytApiReady = false;
@@ -2606,10 +2842,153 @@
     let currentYoutubeId = null;
     let currentYoutubeTitle = '';
 
+    let ytFxBridgePreferred = true;
+    let ytStreamActive = false;
+
     let singerYtPlayer = null;
     let singerPlayerReady = false;
     let singerMuted = true;
     let latestRemoteState = null;
+
+    const PIPED_INSTANCES = [
+      'https://pipedapi.kavin.rocks',
+      'https://pipedapi.adminforge.de',
+      'https://api.piped.private.coffee'
+    ];
+
+    function updateYtFxStatusBadge(modeText, isDirect = false) {
+      const badge = document.getElementById('ytFxStatusBadge');
+      if (!badge) return;
+      badge.textContent = modeText;
+      badge.classList.toggle('direct', isDirect);
+    }
+
+    function toggleYoutubeFxBridge() {
+      ytFxBridgePreferred = !ytFxBridgePreferred;
+      if (!ytFxBridgePreferred) {
+        deactivateYoutubeAudioBridge();
+        updateYtFxStatusBadge('⚡ FX YT: Direct Mode', true);
+      } else if (currentYoutubeId) {
+        attachYoutubeAudioBridge(currentYoutubeId);
+      } else {
+        updateYtFxStatusBadge('🎛️ FX YT: WebAudio EQ', false);
+      }
+    }
+
+    function toggleYoutubeVocalCut() {
+      initAudioEngine();
+      if (!nodes.vocalCutYt) return;
+      const isActive = nodes.vocalCutYt.toggle();
+      const btn = document.getElementById('ytVocalCutBtn');
+      btn.style.background = isActive ? 'linear-gradient(135deg,#06b6d4,#2563eb)' : '';
+      btn.textContent = isActive ? '🎤 Vocal Cut YT: ON' : '🎤 Vocal Cut YT: OFF';
+      if (isActive) applyEqPreset('karaoke');
+    }
+
+    function deactivateYoutubeAudioBridge() {
+      ytStreamActive = false;
+      ytStreamAudio.pause();
+      ytStreamAudio.removeAttribute('src');
+      ytStreamAudio.load();
+
+      if (ytPlayer && ytApiReady && typeof ytPlayer.unMute === 'function') {
+        ytPlayer.unMute();
+        const vol = Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10));
+        ytPlayer.setVolume(isTalkoverActive ? 20 : vol);
+      }
+    }
+
+    async function attachYoutubeAudioBridge(videoId) {
+      if (!ytFxBridgePreferred || isSingerMode) {
+        deactivateYoutubeAudioBridge();
+        return;
+      }
+
+      initAudioEngine();
+      updateYtFxStatusBadge('⏳ Menghubungkan FX YT...', false);
+
+      let audioUrl = null;
+      for (const base of PIPED_INSTANCES) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3800);
+          const res = await fetch(`${base}/streams/${videoId}`, { signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.audioStreams) && data.audioStreams.length > 0) {
+              // Pilih stream audio kualitas terbaik yang didukung browser (m4a / webm)
+              const sorted = [...data.audioStreams].sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+              const best = sorted.find((s) => s.url) || sorted[0];
+              if (best && best.url) {
+                audioUrl = best.url;
+                break;
+              }
+            }
+          }
+        } catch (err) {
+          continue;
+        }
+      }
+
+      if (!audioUrl || currentYoutubeId !== videoId) {
+        deactivateYoutubeAudioBridge();
+        updateYtFxStatusBadge('⚡ FX YT: Direct (Tempo ON)', true);
+        return;
+      }
+
+      try {
+        ytStreamAudio.src = audioUrl;
+        applyPitchPreservation(ytStreamAudio);
+        ytStreamAudio.playbackRate = currentTempoRate;
+
+        const targetTime =
+          ytPlayer && ytApiReady && typeof ytPlayer.getCurrentTime === 'function'
+            ? ytPlayer.getCurrentTime() || 0
+            : 0;
+        if (targetTime > 0.3) {
+          ytStreamAudio.currentTime = targetTime;
+        }
+
+        await ytStreamAudio.play();
+        ytStreamActive = true;
+
+        // Mute video iframe agar tidak suara ganda; semua audio lewat WebAudio EQ
+        if (ytPlayer && ytApiReady && typeof ytPlayer.mute === 'function') {
+          ytPlayer.mute();
+        }
+        updateYtFxStatusBadge('🎛️ FX YT: WebAudio EQ AKTIF', false);
+      } catch (err) {
+        deactivateYoutubeAudioBridge();
+        updateYtFxStatusBadge('⚡ FX YT: Direct (Tempo ON)', true);
+      }
+    }
+
+    ytStreamAudio.addEventListener('error', () => {
+      if (ytStreamActive) {
+        deactivateYoutubeAudioBridge();
+        updateYtFxStatusBadge('⚡ FX YT: Direct (Tempo ON)', true);
+      }
+    });
+
+    // Penjaga sinkronisasi waktu detik antara Video YouTube & WebAudio Stream
+    setInterval(() => {
+      if (!ytStreamActive || !ytPlayer || !ytApiReady || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const pState = ytPlayer.getPlayerState();
+      if (pState === YT.PlayerState.PLAYING) {
+        ytPlayer.mute();
+        if (ytStreamAudio.paused) {
+          ytStreamAudio.play().catch(() => {});
+        }
+        const vidTime = ytPlayer.getCurrentTime() || 0;
+        const audTime = ytStreamAudio.currentTime || 0;
+        if (Math.abs(vidTime - audTime) > 0.45) {
+          ytStreamAudio.currentTime = vidTime;
+        }
+      } else if (pState === YT.PlayerState.PAUSED && !ytStreamAudio.paused) {
+        ytStreamAudio.pause();
+      }
+    }, 500);
 
     function extractYoutubeId(input) {
       if (!input) return null;
@@ -2648,7 +3027,10 @@
         events: {
           onReady: (event) => {
             ytApiReady = true;
-            event.target.setVolume(parseInt(document.getElementById('ytVolSlider').value, 10));
+            event.target.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
+            if (currentTempoRate !== 1.0 && typeof event.target.setPlaybackRate === 'function') {
+              event.target.setPlaybackRate(currentTempoRate);
+            }
             if (pendingYoutubeVideo) {
               event.target.loadVideoById(pendingYoutubeVideo);
               pendingYoutubeVideo = null;
@@ -2660,10 +3042,20 @@
             if (event.data === YT.PlayerState.PLAYING) {
               audioA.pause();
               audioB.pause();
+              if (currentTempoRate !== 1.0 && typeof event.target.setPlaybackRate === 'function') {
+                event.target.setPlaybackRate(currentTempoRate);
+              }
+              if (ytStreamActive) {
+                event.target.mute();
+                ytStreamAudio.currentTime = event.target.getCurrentTime() || 0;
+                ytStreamAudio.play().catch(() => {});
+              }
               broadcastYoutubeState(true);
             } else if (event.data === YT.PlayerState.PAUSED) {
+              if (ytStreamActive) ytStreamAudio.pause();
               broadcastYoutubeState(false);
             } else if (event.data === YT.PlayerState.ENDED) {
+              if (ytStreamActive) ytStreamAudio.pause();
               broadcastYoutubeState(false);
               if (autoMixEnabled && currentQueueIndex + 1 < queue.length) {
                 playNextFromQueue();
@@ -2688,8 +3080,13 @@
     }
 
     document.getElementById('ytVolSlider').addEventListener('input', (e) => {
-      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
-        ytPlayer.setVolume(parseInt(e.target.value, 10));
+      initAudioEngine();
+      const val = parseInt(e.target.value, 10);
+      if (nodes.gainYt && audioCtx) {
+        nodes.gainYt.gain.setTargetAtTime(val / 100, audioCtx.currentTime, 0.03);
+      }
+      if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        ytPlayer.setVolume(Math.min(100, val));
       }
     });
 
@@ -2699,13 +3096,19 @@
           audioA.pause();
           audioB.pause();
           ytPlayer.playVideo();
+          if (ytStreamActive) ytStreamAudio.play().catch(() => {});
           broadcastYoutubeState(true);
         } else if (action === 'pause') {
           ytPlayer.pauseVideo();
+          if (ytStreamActive) ytStreamAudio.pause();
           broadcastYoutubeState(false);
         } else if (action === 'restart') {
           ytPlayer.seekTo(0);
           ytPlayer.playVideo();
+          if (ytStreamActive) {
+            ytStreamAudio.currentTime = 0;
+            ytStreamAudio.play().catch(() => {});
+          }
           broadcastYoutubeState(true);
         }
         return;
@@ -2734,6 +3137,7 @@
       currentYoutubeTitle = title;
       audioA.pause();
       audioB.pause();
+      deactivateYoutubeAudioBridge();
 
       const banner = document.getElementById('ytNowPlaying');
       banner.textContent = `▶ Memutar YT: ${title}`;
@@ -2748,6 +3152,8 @@
         renderDirectIframeFallback(cleanId);
       }
 
+      // Hubungkan stream audio YouTube ke WebAudio FX Engine
+      attachYoutubeAudioBridge(cleanId);
       broadcastYoutubeState(true);
     }
 
@@ -2793,7 +3199,16 @@
         return;
       }
 
-      const elapsed = state.isPlaying ? Math.max(0, (Date.now() - (state.sentAt || Date.now())) / 1000) : 0;
+      const remoteRate = state.rate || 1.0;
+      if (typeof singerYtPlayer.setPlaybackRate === 'function') {
+        try {
+          singerYtPlayer.setPlaybackRate(remoteRate);
+        } catch (e) {}
+      }
+
+      const elapsed = state.isPlaying
+        ? Math.max(0, ((Date.now() - (state.sentAt || Date.now())) / 1000) * remoteRate)
+        : 0;
       const targetTime = (state.time || 0) + elapsed;
 
       const currentUrl = singerYtPlayer.getVideoUrl ? singerYtPlayer.getVideoUrl() : '';
@@ -2894,14 +3309,8 @@
 
       resultsBox.innerHTML = `<div style="text-align:center;padding:14px;font-size:0.82rem;color:#38bdf8;">⏳ Mencari "${raw}" secara online...</div>`;
 
-      const pipedInstances = [
-        'https://pipedapi.kavin.rocks',
-        'https://pipedapi.adminforge.de',
-        'https://api.piped.private.coffee'
-      ];
-
       let items = null;
-      for (const base of pipedInstances) {
+      for (const base of PIPED_INSTANCES) {
         try {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 4500);
@@ -2951,7 +3360,7 @@
     }
 
     /* =========================================================
-       10. KEYBOARD SHORTCUTS (DECK + SOUND DECK HOTKEYS)
+       11. KEYBOARD SHORTCUTS (DECK + SOUND DECK HOTKEYS)
     ========================================================= */
     const PAD_HOTKEY_MAP = {
       Digit1: 0,
@@ -2986,6 +3395,12 @@
       } else if (e.code === 'KeyN') {
         e.preventDefault();
         playNextFromQueue();
+      } else if (e.code === 'BracketLeft') {
+        e.preventDefault();
+        adjustTempoByBpm(-1);
+      } else if (e.code === 'BracketRight') {
+        e.preventDefault();
+        adjustTempoByBpm(1);
       } else if (e.code === 'Escape') {
         stopAllSoundPads();
       }
@@ -2998,6 +3413,7 @@
       loadSavedYoutubeQueue();
       const savedPreset = localStorage.getItem('pocketdj_eq_preset') || 'flat';
       applyEqPreset(savedPreset, true);
+      setTempoRate(1.0, true);
     }
     initRealtimeSync();
   </script>
