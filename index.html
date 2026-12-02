@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PocketDJ Pro — Event Sound Deck & Karaoke Controller</title>
+  <link rel="icon" type="image/png" href="icon-pocketdj.png" />
+  <link rel="apple-touch-icon" href="icon-pocketdj.png" />
+
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-panel: #0f172a;
+      --bg-card: #162036;
+      --border-color: #24324d;
+      --blue-primary: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.35);
+      --cyan-accent: #06b6d4;
+      --red-primary: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --green-ok: #10b981;
+      --amber-warn: #f59e0b;
+      --purple-accent: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #0c1933 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px;
+      user-select: none;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-primary);
+      box-shadow: 0 0 14px var(--blue-glow), 0 0 14px var(--red-glow);
+      background: #0a1122;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6 50%, #ef4444 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge.active {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .panel-header h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* MODE SWITCHER (1 DECK / 2 DECK / SOUND DECK) */
+    .mode-switch-group {
+      display: inline-flex;
+      background: #080d19;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn:hover {
+      color: #fff;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 2px 8px var(--blue-glow);
+    }
+
+    .mode-btn.active.sound-mode {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      box-shadow: 0 2px 10px rgba(139, 92, 246, 0.45);
+    }
+
+    .master-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .master-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #3b82f6;
+      box-shadow: 0 4px 12px var(--blue-glow);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #ef4444;
+      box-shadow: 0 4px 12px var(--red-glow);
+    }
+
+    .btn-talkover.active {
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      border-color: #fca5a5;
+      animation: pulseRed 1.2s infinite;
+    }
+
+    .btn-automix.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px var(--blue-glow);
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+      50% { box-shadow: 0 0 22px rgba(239, 68, 68, 1); }
+    }
+
+    /* SOUND DECK PANEL */
+    .sound-deck-container {
+      display: none;
+      background: linear-gradient(160deg, #10192e 0%, #0b1222 100%);
+      border: 1px solid #2e4066;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sound-deck-container.active {
+      display: block;
+    }
+
+    .sd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .sd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .sd-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sd-pad {
+      position: relative;
+      background: var(--bg-card);
+      border: 2px solid var(--pad-color, #3b82f6);
+      border-radius: 12px;
+      padding: 10px 9px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 98px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .sd-pad:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .sd-pad:active,
+    .sd-pad.firing {
+      transform: scale(0.96);
+      background: color-mix(in srgb, var(--pad-color, #3b82f6) 28%, #0f172a);
+      box-shadow: 0 0 18px var(--pad-color, #3b82f6);
+    }
+
+    .sd-pad.looping {
+      background: color-mix(in srgb, var(--pad-color, #10b981) 24%, #0f172a);
+      animation: padPulse 1.1s infinite;
+    }
+
+    @keyframes padPulse {
+      0%, 100% { box-shadow: 0 0 8px var(--pad-color, #10b981); }
+      50% { box-shadow: 0 0 20px var(--pad-color, #10b981); }
+    }
+
+    .sd-pad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sd-hotkey {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(7, 11, 20, 0.75);
+      color: var(--pad-color, #60a5fa);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sd-pad-actions {
+      display: flex;
+      gap: 3px;
+    }
+
+    .sd-icon-btn {
+      border: none;
+      background: rgba(7, 11, 20, 0.65);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+
+    .sd-icon-btn:hover {
+      color: #fff;
+      background: #2563eb;
+    }
+
+    .sd-pad-main {
+      text-align: center;
+      margin: 2px 0 6px;
+    }
+
+    .sd-pad-icon {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .sd-pad-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sd-pad-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 4px;
+    }
+
+    .sd-mode-tag {
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+    }
+
+    .sd-mode-tag.loop {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .decks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .decks-grid.single-deck {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 720px) {
+      .decks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deck {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 13px;
+      position: relative;
+    }
+
+    .deck.deck-a { border-top: 3px solid var(--blue-primary); }
+    .deck.deck-b { border-top: 3px solid var(--red-primary); }
+
+    .deck-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .deck-a .deck-badge span:first-child { color: #60a5fa; }
+    .deck-b .deck-badge span:first-child { color: #f87171; }
+
+    .track-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .progress-wrap { margin-bottom: 10px; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue-primary);
+      cursor: pointer;
+    }
+
+    .deck-b input[type="range"] { accent-color: var(--red-primary); }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .deck-controls {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .deck-controls .btn {
+      flex: 1;
+      padding: 8px 6px;
+      font-size: 0.8rem;
+    }
+
+    .crossfader-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .cf-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cf-slider {
+      height: 10px;
+      background: linear-gradient(90deg, var(--blue-primary), #64748b, var(--red-primary));
+      border-radius: 999px;
+    }
+
+    /* AUTO FX & EQ PRESETS BOX */
+    .fx-preset-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .fx-preset-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .fx-preset-header span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.4px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .btn-preset {
+      background: #0f172a;
+      border: 1px solid #2b3c5e;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .btn-preset:hover {
+      border-color: var(--blue-primary);
+      color: var(--text-main);
+    }
+
+    .btn-preset.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 0 12px var(--blue-glow);
+    }
+
+    .limiter-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    .limiter-pill.off {
+      border-color: var(--border-color);
+      background: #0f172a;
+      color: var(--text-muted);
+    }
+
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+
+    .eq-item { text-align: center; }
+    .eq-item label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .eq-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+
+    canvas#visualizer {
+      width: 100%;
+      height: 54px;
+      background: #060a12;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      display: block;
+    }
+
+    .jingle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-pad {
+      background: #131d33;
+      border: 1px solid #2b3c5e;
+      font-size: 0.76rem;
+      padding: 9px 6px;
+    }
+
+    .btn-pad:hover { border-color: var(--cyan-accent); }
+
+    /* YOUTUBE KARAOKE SECTION */
+    .yt-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-box {
+      flex: 1;
+      background: #090f1d;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .input-box:focus { border-color: var(--blue-primary); }
+
+    .yt-now-playing {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04070e;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .yt-player-wrap.theater {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      aspect-ratio: auto;
+      height: 100vh;
+      width: 100vw;
+      border-radius: 0;
+      border: none;
+    }
+
+    #ytPlayerContainer,
+    #ytPlayerContainer iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .yt-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    /* DUAL SCREEN SHARE BOX */
+    .share-lyric-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .share-lyric-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-pill {
+      font-family: monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: #06131a;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .qr-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      text-align: center;
+    }
+
+    .qr-drawer.open {
+      display: block;
+    }
+
+    #qrCodeBox {
+      display: inline-block;
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .yt-results {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .yt-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .yt-item img {
+      width: 72px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #000;
+    }
+
+    .yt-item-info { flex: 1; min-width: 0; }
+    .yt-item-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .yt-item-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .playlist-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .queue-list {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .queue-item.playing {
+      border-color: var(--blue-primary);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .queue-name {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .queue-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+    }
+
+    .queue-tag.yt {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: var(--blue-primary); }
+    .mini-btn.del:hover { background: var(--red-primary); }
+
+    .close-theater-btn {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 10000;
+    }
+
+    .yt-player-wrap.theater + .close-theater-btn {
+      display: inline-flex;
+    }
+
+    /* SINGER TELEPROMPTER MODE (?layar=XXXX) */
+    #singerModeScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 99999;
+      flex-direction: column;
+    }
+
+    #singerModeScreen.active {
+      display: flex;
+    }
+
+    .singer-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.78rem;
+    }
+
+    .singer-video-area {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+
+    #singerYtPlayer {
+      width: 100%;
+      height: 100%;
+    }
+
+    .singer-wait-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle, #0f172a 0%, #020617 100%);
+      padding: 24px;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR KHUSUS HP PENYANYI -->
+  <div id="singerModeScreen">
+    <div class="singer-hud">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span id="singerSyncDot" style="color:#34d399;font-weight:800;">● LIVE SYNC</span>
+        <span id="singerSongTitle" style="color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          Menunggu lagu dari Operator...
+        </span>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button id="singerMuteBtn" class="mini-btn" onclick="toggleSingerMute()">🔇 Muted (Anti-Gema)</button>
+        <button class="mini-btn del" onclick="exitSingerMode()">Keluar</button>
+      </div>
+    </div>
+
+    <div class="singer-video-area">
+      <div id="singerWaitOverlay" class="singer-wait-overlay">
+        <img src="icon-pocketdj.png" alt="Logo" style="width:68px;height:68px;border-radius:50%;margin-bottom:14px;" onerror="this.style.display='none'"/>
+        <h2 style="font-size:1.2rem;margin-bottom:6px;">Layar Lirik Karaoke Penyanyi</h2>
+        <p id="singerWaitSub" style="font-size:0.86rem;color:#94a3b8;max-width:340px;margin-bottom:16px;">
+          Terhubung ke Room <b id="singerRoomLabel">-</b>. Lirik akan otomatis muncul dan berjalan saat Operator memutar lagu.
+        </p>
+        <button class="btn btn-blue" onclick="tapToUnlockSingerPlayer()">👆 Ketuk Layar untuk Siapkan Video</button>
+      </div>
+      <div id="singerYtPlayer"></div>
+    </div>
+  </div>
+
+  <!-- TAMPILAN UTAMA OPERATOR -->
+  <header class="topbar">
+    <div class="brand">
+      <img
+        src="icon-pocketdj.png"
+        alt="PocketDJ Logo"
+        class="brand-logo"
+        onerror="this.style.display='none'"
+      />
+      <div class="brand-title">
+        <h1>POCKET DJ PRO</h1>
+        <p>Event Sound Deck, Playlist &amp; Online Karaoke Controller</p>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div id="syncBadge" class="badge">
+        <span class="dot"></span>
+        <span id="syncText">Sync Layar: Menghubungkan...</span>
+      </div>
+      <div id="wakeBadge" class="badge">
+        <span class="dot"></span>
+        <span id="wakeText">Screen Wake: Menunggu Sentuhan</span>
+      </div>
+      <div id="audioBadge" class="badge">
+        <span class="dot"></span>
+        <span id="audioText">Audio Engine: Siap</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- KOLOM KIRI -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>🎛️ Kontrol Utama &amp; Deck</h2>
+          <div class="mode-switch-group" title="Pilih tampilan 1 Deck, 2 Deck DJ, atau Sound Deck Pad">
+            <button id="btnMode1Deck" class="mode-btn" onclick="setDeckMode('1')">📻 1 Deck</button>
+            <button id="btnMode2Deck" class="mode-btn active" onclick="setDeckMode('2')">🎛️ 2 Deck</button>
+            <button id="btnModeSoundDeck" class="mode-btn sound-mode" onclick="setDeckMode('sound')">🎹 Sound Deck</button>
+          </div>
+        </div>
+
+        <div class="master-actions">
+          <button id="btnTalkover" class="btn btn-talkover" onclick="toggleTalkover()">
+            🎙️ MC TALKOVER (Duck)
+          </button>
+          <button id="btnFadeStop" class="btn btn-red" onclick="fadeStopAll()">
+            ⏹️ FADE STOP (2.5s)
+          </button>
+          <button id="btnAutoMix" class="btn btn-automix active" onclick="toggleAutoMix()">
+            🔁 AUTO-NEXT: ON
+          </button>
+          <button id="btnNextQueue" class="btn btn-blue" onclick="playNextFromQueue()">
+            ⏭️ NEXT ANTREAN
+          </button>
+        </div>
+
+        <!-- SOUND DECK CONTAINER (12 TRIGGER PADS) -->
+        <div id="soundDeckContainer" class="sound-deck-container">
+          <div class="sd-toolbar">
+            <div>
+              <div style="font-size:0.84rem;font-weight:800;color:#c4b5fd;">🎹 LIVE SOUND DECK (12 TRIGGER PADS)</div>
+              <div style="font-size:0.71rem;color:var(--text-muted);">Tekan tombol keyboard [1–8] atau [Q W E R] untuk pemicu instan</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button id="sdAutoDuckBtn" class="mini-btn" style="border-color:#10b981;color:#6ee7b7;" onclick="toggleSdAutoDuck()">
+                🎙️ Auto-Duck Musik: ON
+              </button>
+              <button class="mini-btn del" onclick="stopAllSoundPads()">🛑 STOP ALL PADS</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;background:#090f1d;padding:7px 10px;border-radius:8px;border:1px solid var(--border-color);">
+            <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);white-space:nowrap;">🔊 Vol Sound Deck:</span>
+            <input type="range" id="sdMasterVol" min="0" max="1.3" step="0.05" value="1" />
+            <span id="sdMasterVolVal" style="font-size:0.74rem;font-weight:700;color:#38bdf8;min-width:38px;text-align:right;">100%</span>
+          </div>
+
+          <div id="soundPadGrid" class="sd-grid"></div>
+          <input type="file" id="padAudioUploadInput" accept="audio/*" hidden />
+        </div>
+
+        <!-- DECK A & DECK B -->
+        <div id="decksGrid" class="decks-grid">
+          <div id="deckACard" class="deck deck-a">
+            <div class="deck-badge">
+              <span id="deckALabel">DECK A (BIRU)</span>
+              <span id="statusA">IDLE</span>
+            </div>
+            <div id="titleA" class="track-title">Belum ada lagu dimuat</div>
+            <div class="progress-wrap">
+              <input type="range" id="seekA" min="0" max="100" value="0" step="0.1" />
+              <div class="time-row">
+                <span id="curTimeA">00:00</span>
+                <span id="durTimeA">00:00</span>
+              </div>
+            </div>
+            <div class="deck-controls">
+              <button class="btn btn-blue" onclick="togglePlay('A')">▶️ / ⏸️</button>
+              <button class="btn" onclick="restartDeck('A')">⏮️ Awal</button>
+              <button id="vocalBtnA" class="btn" onclick="toggleVocalCut('A')">🎤 Karaoke</button>
+            </div>
+            <audio id="audioA" preload="auto"></audio>
+          </div>
+
+          <div id="deckBCard" class="deck deck-b">
+            <div class="deck-badge">
+              <span>DECK B (MERAH)</span>
+              <span id="statusB">IDLE</span>
+            </div>
+            <div id="titleB" class="track-title">Belum ada lagu dimuat</div>
+            <div class="progress-wrap">
+              <input type="range" id="seekB" min="0" max="100" value="0" step="0.1" />
+              <div class="time-row">
+                <span id="curTimeB">00:00</span>
+                <span id="durTimeB">00:00</span>
+              </div>
+            </div>
+            <div class="deck-controls">
+              <button class="btn btn-red" onclick="togglePlay('B')">▶️ / ⏸️</button>
+              <button class="btn" onclick="restartDeck('B')">⏮️ Awal</button>
+              <button id="vocalBtnB" class="btn" onclick="toggleVocalCut('B')">🎤 Karaoke</button>
+            </div>
+            <audio id="audioB" preload="auto"></audio>
+          </div>
+        </div>
+
+        <div id="crossfaderBox" class="crossfader-box">
+          <div class="cf-labels">
+            <span style="color:#60a5fa">◀ DECK A (100%)</span>
+            <span id="cfValText" style="color:var(--text-muted)">CENTER (50 / 50)</span>
+            <span style="color:#f87171">DECK B (100%) ▶</span>
+          </div>
+          <input type="range" id="crossfader" class="cf-slider" min="0" max="1" step="0.01" value="0.5" />
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="mini-btn" style="flex:1" onclick="glideCrossfader(0)">Auto-Fade ke A</button>
+            <button class="mini-btn" style="flex:1" onclick="glideCrossfader(0.5)">Center</button>
+            <button class="mini-btn" style="flex:1" onclick="glideCrossfader(1)">Auto-Fade ke B</button>
+          </div>
+        </div>
+
+        <!-- AUTO FX / EQ PRESETS & MASTER EQ -->
+        <div class="fx-preset-box">
+          <div class="fx-preset-header">
+            <span>⚡ FX &amp; EQ OTOMATIS (1-KLIK): <strong id="activePresetLabel" style="color:#fff">Flat</strong></span>
+            <button id="limiterBtn" class="limiter-pill" onclick="toggleLimiter()">🎚️ Auto-Limiter: ON</button>
+          </div>
+
+          <div class="preset-grid">
+            <button class="btn-preset active" data-preset="flat" onclick="applyEqPreset('flat')">⚖️ Flat</button>
+            <button class="btn-preset" data-preset="bass" onclick="applyEqPreset('bass')">🔊 Bass Boost</button>
+            <button class="btn-preset" data-preset="vocal" onclick="applyEqPreset('vocal')">🎙️ Vokal / MC</button>
+            <button class="btn-preset" data-preset="karaoke" onclick="applyEqPreset('karaoke')">🎤 Karaoke Pro</button>
+            <button class="btn-preset" data-preset="bgm" onclick="applyEqPreset('bgm')">☕ BGM Santai</button>
+            <button class="btn-preset" data-preset="bright" onclick="applyEqPreset('bright')">✨ Bright / Jernih</button>
+            <button class="btn-preset" data-preset="acoustic" onclick="applyEqPreset('acoustic')">🎸 Akustik</button>
+            <button class="btn-preset" data-preset="antifeedback" onclick="applyEqPreset('antifeedback')">🛡️ Anti-Feedback</button>
+          </div>
+
+          <div class="eq-grid">
+            <div class="eq-item">
+              <label>LOW (BASS)</label>
+              <input type="range" id="eqLow" min="-12" max="12" value="0" step="1" />
+              <span id="eqLowVal">0 dB</span>
+            </div>
+            <div class="eq-item">
+              <label>MID (VOKAL)</label>
+              <input type="range" id="eqMid" min="-12" max="12" value="0" step="1" />
+              <span id="eqMidVal">0 dB</span>
+            </div>
+            <div class="eq-item">
+              <label>HIGH (TREBLE)</label>
+              <input type="range" id="eqHigh" min="-12" max="12" value="0" step="1" />
+              <span id="eqHighVal">0 dB</span>
+            </div>
+            <div class="eq-item">
+              <label>MASTER VOL</label>
+              <input type="range" id="masterVol" min="0" max="1.2" value="1" step="0.02" />
+              <span id="masterVolVal">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="visualizer" width="600" height="54"></canvas>
+
+        <div id="quickJingleRow" class="jingle-grid">
+          <button class="btn btn-pad" onclick="triggerSoundPad(0)">🔔 Bell / Ding</button>
+          <button class="btn btn-pad" onclick="triggerSoundPad(1)">🎺 Fanfare Intro</button>
+          <button class="btn btn-pad" onclick="triggerSoundPad(2)">🥁 Drum Hit</button>
+          <button class="btn btn-pad" onclick="applyEqPreset('flat')">🔄 Reset Flat</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>📋 Antrean Playlist Acara (<span id="queueCount">0</span>)</h2>
+          <button class="mini-btn del" onclick="clearQueue()">Hapus Semua</button>
+        </div>
+
+        <div class="playlist-toolbar">
+          <label class="btn btn-blue" style="cursor:pointer;">
+            📂 Tambah File Audio (MP3/WAV)
+            <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+          </label>
+          <button class="btn" onclick="exportPlaylistJSON()">💾 Simpan Backup</button>
+          <label class="btn" style="cursor:pointer;">
+            📥 Muat Backup
+            <input type="file" id="importJsonInput" accept=".json" hidden />
+          </label>
+        </div>
+
+        <div id="queueList" class="queue-list">
+          <div style="text-align:center;color:var(--text-muted);padding:18px;font-size:0.84rem;">
+            Belum ada lagu di antrean. Tambahkan file audio lokal dari laptop/HP atau cari lagu karaoke dari YouTube di panel sebelah.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM KANAN: YOUTUBE ONLINE KARAOKE & BAGIKAN LAYAR PENYANYI -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>🎤 YouTube Online &amp; Karaoke Deck</h2>
+          <span style="font-size:0.75rem;color:#f87171;font-weight:700;">LIVE ONLINE</span>
+        </div>
+
+        <!-- PANEL BAGIKAN LIRIK REAL-TIME KE HP PENYANYI -->
+        <div class="share-lyric-box">
+          <div class="share-lyric-top">
+            <div>
+              <div style="font-size:0.78rem;font-weight:800;color:#6ee7b7;">📺 BAGIKAN LIRIK KE HP PENYANYI (REAL-TIME)</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">Room: <span id="roomCodeDisplay" class="room-pill">----</span></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="mini-btn" onclick="toggleQrDrawer()">📲 QR / Link Penyanyi</button>
+              <button class="mini-btn" onclick="copySingerLink()">📋 Salin Link</button>
+              <button class="mini-btn" onclick="forceSyncNow()" title="Kirim ulang posisi detik lagu sekarang">🔄 Sync</button>
+            </div>
+          </div>
+
+          <div id="qrDrawer" class="qr-drawer">
+            <div id="qrCodeBox"></div>
+            <div id="singerLinkText" style="font-size:0.74rem;color:#38bdf8;word-break:break-all;margin-bottom:6px;"></div>
+            <div style="font-size:0.72rem;color:var(--text-muted);">
+              Scan QR di atas pakai HP penyanyi. Suara di HP penyanyi otomatis di-mute agar tidak menggema.
+            </div>
+          </div>
+        </div>
+
+        <div class="yt-search-row">
+          <input
+            type="text"
+            id="ytSearchInput"
+            class="input-box"
+            placeholder="Ketik judul lagu karaoke / paste link YouTube..."
+            onkeydown="if(event.key==='Enter') handleYoutubeSearch()"
+          />
+          <button class="btn btn-red" onclick="handleYoutubeSearch()">🔍 Cari / Muat</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <button class="mini-btn" onclick="quickKaraokeAppend()">+ Tambah Kata "Karaoke"</button>
+          <button class="mini-btn" onclick="openYoutubeExternal()">↗ Buka Tab YouTube</button>
+          <button class="mini-btn" onclick="toggleTheaterMode()">🖥️ Layar Penuh Lirik</button>
+        </div>
+
+        <div id="ytNowPlaying" class="yt-now-playing">
+          Status YT: Siap — pilih lagu di bawah atau tempel link YouTube
+        </div>
+
+        <div id="ytPlayerWrap" class="yt-player-wrap">
+          <div id="ytPlayerContainer">
+            <div id="ytPlayer"></div>
+          </div>
+        </div>
+        <button class="btn btn-red close-theater-btn" onclick="toggleTheaterMode()">✖ Tutup Layar Penuh</button>
+
+        <div class="yt-controls-bar">
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn" onclick="ytControl('play')">▶️ Play YT</button>
+            <button class="mini-btn" onclick="ytControl('pause')">⏸️ Pause YT</button>
+            <button class="mini-btn" onclick="ytControl('restart')">⏮️ Ulang</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex:1;max-width:190px;">
+            <span style="font-size:0.75rem;color:var(--text-muted)">Vol YT:</span>
+            <input type="range" id="ytVolSlider" min="0" max="100" value="85" />
+          </div>
+        </div>
+
+        <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">
+          Hasil Pencarian / Cepat Muat:
+        </div>
+        <div id="ytResults" class="yt-results">
+          <div style="text-align:center;color:var(--text-muted);padding:16px;font-size:0.8rem;">
+            Ketik judul lagu lalu klik <b>Cari / Muat</b>, atau tempel langsung link YouTube untuk memutar karaoke.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>🔌 Checklist Jalur Kabel Acara</h2>
+        </div>
+        <ul style="font-size:0.82rem;color:var(--text-muted);line-height:1.65;padding-left:18px;">
+          <li><strong style="color:var(--text-main)">Output Laptop/HP:</strong> Gunakan kabel langsung ke channel Line-In di Mixer (matikan Bluetooth).</li>
+          <li><strong style="color:var(--text-main)">Audio ke Zoom:</strong> Ambil dari jalur <b>AUX Send</b> mixer agar suara bersih tanpa feedback.</li>
+          <li><strong style="color:var(--text-main)">Suara dari Zoom:</strong> Masukkan ke channel terpisah di mixer agar volumenya bisa diatur mandiri.</li>
+          <li><strong style="color:var(--text-main)">Layar Penyanyi:</strong> Cukup scan QR Code dari HP penyanyi; lirik akan otomatis sinkron real-time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIBRARIES -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    /* =========================================================
+       0. DETEKSI MODE OPERATOR VS MODE HP PENYANYI (?layar=XXXX)
+    ========================================================= */
+    const urlParams = new URLSearchParams(window.location.search);
+    const singerRoomParam = urlParams.get('layar');
+    const isSingerMode = Boolean(singerRoomParam);
+
+    let roomCode = singerRoomParam
+      ? singerRoomParam.toUpperCase().trim()
+      : localStorage.getItem('pocketdj_room_code') || String(Math.floor(1000 + Math.random() * 9000));
+
+    if (!isSingerMode) {
+      localStorage.setItem('pocketdj_room_code', roomCode);
+      document.getElementById('roomCodeDisplay').textContent = roomCode;
+    } else {
+      document.getElementById('singerModeScreen').classList.add('active');
+      document.getElementById('singerRoomLabel').textContent = roomCode;
+    }
+
+    function getSingerShareUrl() {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?layar=${roomCode}`;
+    }
+
+    let qrGenerated = false;
+    function toggleQrDrawer() {
+      const drawer = document.getElementById('qrDrawer');
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open') && !qrGenerated) {
+        const shareUrl = getSingerShareUrl();
+        document.getElementById('singerLinkText').textContent = shareUrl;
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(document.getElementById('qrCodeBox'), {
+            text: shareUrl,
+            width: 150,
+            height: 150,
+            colorDark: '#070b14',
+            colorLight: '#ffffff'
+          });
+        }
+        qrGenerated = true;
+      }
+    }
+
+    function copySingerLink() {
+      const shareUrl = getSingerShareUrl();
+      navigator.clipboard?.writeText(shareUrl).then(() => {
+        alert(`Link layar penyanyi berhasil disalin:\n${shareUrl}`);
+      }).catch(() => {
+        prompt('Salin link layar penyanyi ini:', shareUrl);
+      });
+    }
+
+    /* =========================================================
+       1. REAL-TIME SYNC ENGINE (MQTT OVER WSS)
+    ========================================================= */
+    let mqttClient = null;
+    const mqttTopic = `pocketdj/live/v1/${roomCode}/state`;
+
+    function initRealtimeSync() {
+      if (typeof mqtt === 'undefined') return;
+
+      mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+        clientId: 'pdj_' + Math.random().toString(16).slice(2, 10),
+        clean: true,
+        connectTimeout: 5000,
+        reconnectPeriod: 2500
+      });
+
+      mqttClient.on('connect', () => {
+        if (!isSingerMode) {
+          document.getElementById('syncBadge').classList.add('active');
+          document.getElementById('syncText').textContent = `Sync Layar: ONLINE (${roomCode})`;
+          broadcastYoutubeState();
+        } else {
+          document.getElementById('singerSyncDot').textContent = `● LIVE (${roomCode})`;
+          document.getElementById('singerSyncDot').style.color = '#34d399';
+          mqttClient.subscribe(mqttTopic);
+        }
+      });
+
+      mqttClient.on('offline', () => {
+        if (!isSingerMode) {
+          document.getElementById('syncBadge').classList.remove('active');
+          document.getElementById('syncText').textContent = 'Sync Layar: Reconnecting...';
+        } else {
+          document.getElementById('singerSyncDot').textContent = '● Reconnecting...';
+          document.getElementById('singerSyncDot').style.color = '#fbbf24';
+        }
+      });
+
+      mqttClient.on('message', (topic, payload) => {
+        if (!isSingerMode || topic !== mqttTopic) return;
+        try {
+          const state = JSON.parse(payload.toString());
+          applyRemoteStateToSinger(state);
+        } catch (e) {}
+      });
+    }
+
+    function broadcastYoutubeState(forcedPlaying = null) {
+      if (isSingerMode || !mqttClient || !mqttClient.connected || !currentYoutubeId) return;
+
+      let curTime = 0;
+      let isPlaying = false;
+
+      if (ytPlayer && ytApiReady && typeof ytPlayer.getCurrentTime === 'function') {
+        curTime = ytPlayer.getCurrentTime() || 0;
+        const pState = ytPlayer.getPlayerState();
+        isPlaying = forcedPlaying !== null ? forcedPlaying : pState === YT.PlayerState.PLAYING;
+      } else {
+        isPlaying = forcedPlaying !== null ? forcedPlaying : true;
+      }
+
+      const msg = JSON.stringify({
+        videoId: currentYoutubeId,
+        title: currentYoutubeTitle || 'Karaoke Live',
+        isPlaying,
+        time: curTime,
+        sentAt: Date.now()
+      });
+
+      mqttClient.publish(mqttTopic, msg, { qos: 0, retain: true });
+    }
+
+    function forceSyncNow() {
+      broadcastYoutubeState();
+    }
+
+    setInterval(() => {
+      if (!isSingerMode && currentYoutubeId && ytPlayer && ytApiReady) {
+        if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+          broadcastYoutubeState(true);
+        }
+      }
+    }, 2500);
+
+    /* =========================================================
+       2. SCREEN WAKE LOCK
+    ========================================================= */
+    let wakeLock = null;
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          if (!isSingerMode) {
+            document.getElementById('wakeBadge').classList.add('active');
+            document.getElementById('wakeText').textContent = 'Screen Wake: AKTIF';
+          }
+          wakeLock.addEventListener('release', () => {
+            if (!isSingerMode) {
+              document.getElementById('wakeBadge').classList.remove('active');
+              document.getElementById('wakeText').textContent = 'Screen Wake: Terlepas';
+            }
+          });
+        }
+      } catch (err) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') requestWakeLock();
+    });
+
+    /* =========================================================
+       3. WEB AUDIO API ENGINE + AUTO FX PRESETS + AUTO LIMITER
+    ========================================================= */
+    let audioCtx = null;
+    let isAudioInit = false;
+    let limiterEnabled = true;
+
+    const audioA = document.getElementById('audioA');
+    const audioB = document.getElementById('audioB');
+
+    let nodes = {
+      gainA: null,
+      gainB: null,
+      vocalCutA: null,
+      vocalCutB: null,
+      eqLow: null,
+      eqMid: null,
+      eqHigh: null,
+      duckGain: null,
+      sdGain: null,
+      compressor: null,
+      masterGain: null,
+      analyser: null
+    };
+
+    const EQ_PRESETS = {
+      flat: { label: 'Flat (Normal)', low: 0, mid: 0, high: 0 },
+      bass: { label: 'Bass Boost (Party)', low: 7, mid: -1, high: 3 },
+      vocal: { label: 'Vokal / MC Jelas', low: -4, mid: 5, high: 3 },
+      karaoke: { label: 'Karaoke Pro', low: 3, mid: -3, high: 4 },
+      bgm: { label: 'BGM Santai', low: -2, mid: -4, high: -3 },
+      bright: { label: 'Bright / Jernih', low: 2, mid: 2, high: 6 },
+      acoustic: { label: 'Live Akustik', low: 3, mid: 3, high: 2 },
+      antifeedback: { label: 'Anti-Feedback', low: -5, mid: -2, high: -4 }
+    };
+
+    function applyEqPreset(presetKey, skipInit = false) {
+      const preset = EQ_PRESETS[presetKey];
+      if (!preset) return;
+
+      if (!skipInit && !isSingerMode) {
+        initAudioEngine();
+      }
+
+      document.getElementById('eqLow').value = preset.low;
+      document.getElementById('eqMid').value = preset.mid;
+      document.getElementById('eqHigh').value = preset.high;
+
+      document.getElementById('eqLowVal').textContent = `${preset.low > 0 ? '+' : ''}${preset.low} dB`;
+      document.getElementById('eqMidVal').textContent = `${preset.mid > 0 ? '+' : ''}${preset.mid} dB`;
+      document.getElementById('eqHighVal').textContent = `${preset.high > 0 ? '+' : ''}${preset.high} dB`;
+      document.getElementById('activePresetLabel').textContent = preset.label;
+
+      document.querySelectorAll('.btn-preset').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === presetKey);
+      });
+
+      if (isAudioInit && audioCtx) {
+        const now = audioCtx.currentTime;
+        nodes.eqLow.gain.setTargetAtTime(preset.low, now, 0.08);
+        nodes.eqMid.gain.setTargetAtTime(preset.mid, now, 0.08);
+        nodes.eqHigh.gain.setTargetAtTime(preset.high, now, 0.08);
+      }
+
+      localStorage.setItem('pocketdj_eq_preset', presetKey);
+    }
+
+    function markCustomPreset() {
+      document.getElementById('activePresetLabel').textContent = 'Custom Manual';
+      document.querySelectorAll('.btn-preset').forEach((btn) => btn.classList.remove('active'));
+    }
+
+    function toggleLimiter() {
+      initAudioEngine();
+      limiterEnabled = !limiterEnabled;
+      const btn = document.getElementById('limiterBtn');
+      btn.classList.toggle('off', !limiterEnabled);
+      btn.textContent = limiterEnabled ? '🎚️ Auto-Limiter: ON' : '🎚️ Auto-Limiter: OFF';
+
+      if (isAudioInit && nodes.compressor) {
+        const now = audioCtx.currentTime;
+        nodes.compressor.threshold.setTargetAtTime(limiterEnabled ? -10 : 0, now, 0.05);
+        nodes.compressor.ratio.setTargetAtTime(limiterEnabled ? 6 : 1, now, 0.05);
+      }
+    }
+
+    function createVocalRemoverChain(ctx, sourceNode, destinationNode) {
+      const normalGain = ctx.createGain();
+      normalGain.gain.value = 1;
+
+      const karaokeGain = ctx.createGain();
+      karaokeGain.gain.value = 0;
+
+      const splitter = ctx.createChannelSplitter(2);
+      const invertR = ctx.createGain();
+      invertR.gain.value = -1;
+
+      const sumMono = ctx.createGain();
+      const merger = ctx.createChannelMerger(2);
+
+      const bassKeep = ctx.createBiquadFilter();
+      bassKeep.type = 'lowpass';
+      bassKeep.frequency.value = 160;
+
+      sourceNode.connect(normalGain);
+      normalGain.connect(destinationNode);
+
+      sourceNode.connect(splitter);
+      splitter.connect(sumMono, 0);
+      splitter.connect(invertR, 1);
+      invertR.connect(sumMono);
+
+      sumMono.connect(merger, 0, 0);
+      sumMono.connect(merger, 0, 1);
+      merger.connect(karaokeGain);
+
+      sourceNode.connect(bassKeep);
+      bassKeep.connect(karaokeGain);
+
+      karaokeGain.connect(destinationNode);
+
+      return {
+        active: false,
+        toggle() {
+          this.active = !this.active;
+          const now = ctx.currentTime;
+          normalGain.gain.setTargetAtTime(this.active ? 0 : 1, now, 0.05);
+          karaokeGain.gain.setTargetAtTime(this.active ? 1.15 : 0, now, 0.05);
+          return this.active;
+        }
+      };
+    }
+
+    function initAudioEngine() {
+      if (isSingerMode || isAudioInit) {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return;
+      }
+
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+
+      const srcA = audioCtx.createMediaElementSource(audioA);
+      const srcB = audioCtx.createMediaElementSource(audioB);
+
+      nodes.gainA = audioCtx.createGain();
+      nodes.gainB = audioCtx.createGain();
+
+      nodes.vocalCutA = createVocalRemoverChain(audioCtx, srcA, nodes.gainA);
+      nodes.vocalCutB = createVocalRemoverChain(audioCtx, srcB, nodes.gainB);
+
+      nodes.eqLow = audioCtx.createBiquadFilter();
+      nodes.eqLow.type = 'lowshelf';
+      nodes.eqLow.frequency.value = 250;
+      nodes.eqLow.gain.value = parseFloat(document.getElementById('eqLow').value);
+
+      nodes.eqMid = audioCtx.createBiquadFilter();
+      nodes.eqMid.type = 'peaking';
+      nodes.eqMid.frequency.value = 1200;
+      nodes.eqMid.Q.value = 1.0;
+      nodes.eqMid.gain.value = parseFloat(document.getElementById('eqMid').value);
+
+      nodes.eqHigh = audioCtx.createBiquadFilter();
+      nodes.eqHigh.type = 'highshelf';
+      nodes.eqHigh.frequency.value = 4000;
+      nodes.eqHigh.gain.value = parseFloat(document.getElementById('eqHigh').value);
+
+      nodes.duckGain = audioCtx.createGain();
+      nodes.duckGain.gain.value = 1.0;
+
+      nodes.sdGain = audioCtx.createGain();
+      nodes.sdGain.gain.value = parseFloat(document.getElementById('sdMasterVol').value);
+
+      nodes.compressor = audioCtx.createDynamicsCompressor();
+      nodes.compressor.threshold.value = limiterEnabled ? -10 : 0;
+      nodes.compressor.knee.value = 12;
+      nodes.compressor.ratio.value = limiterEnabled ? 6 : 1;
+      nodes.compressor.attack.value = 0.005;
+      nodes.compressor.release.value = 0.15;
+
+      nodes.masterGain = audioCtx.createGain();
+      nodes.masterGain.gain.value = parseFloat(document.getElementById('masterVol').value);
+
+      nodes.analyser = audioCtx.createAnalyser();
+      nodes.analyser.fftSize = 128;
+
+      nodes.gainA.connect(nodes.eqLow);
+      nodes.gainB.connect(nodes.eqLow);
+      nodes.eqLow.connect(nodes.eqMid);
+      nodes.eqMid.connect(nodes.eqHigh);
+      nodes.eqHigh.connect(nodes.duckGain);
+      nodes.duckGain.connect(nodes.compressor);
+
+      // Sound Deck masuk ke compressor -> masterGain agar bebas dari music ducking tapi tetap aman anti-clipping
+      nodes.sdGain.connect(nodes.compressor);
+
+      nodes.compressor.connect(nodes.masterGain);
+      nodes.masterGain.connect(nodes.analyser);
+      nodes.analyser.connect(audioCtx.destination);
+
+      isAudioInit = true;
+      if (deckMode === '1') {
+        nodes.gainA.gain.setValueAtTime(1.0, audioCtx.currentTime);
+        nodes.gainB.gain.setValueAtTime(0, audioCtx.currentTime);
+      } else {
+        updateCrossfader(parseFloat(document.getElementById('crossfader').value));
+      }
+
+      document.getElementById('audioBadge').classList.add('active');
+      document.getElementById('audioText').textContent = 'Audio Engine: AKTIF (WebAudio)';
+      requestWakeLock();
+      drawVisualizer();
+    }
+
+    document.body.addEventListener('click', () => {
+      if (!isSingerMode && !isAudioInit) initAudioEngine();
+      if (!wakeLock) requestWakeLock();
+    }, { once: true });
+
+    /* =========================================================
+       4. SOUND DECK ENGINE (12 PADS: SYNTH + CUSTOM AUDIO + LOOP)
+    ========================================================= */
+    const DEFAULT_SOUND_PADS = [
+      { id: 0, key: '1', icon: '🔔', title: 'Ding / Bell', color: '#3b82f6', synth: 'chime', mode: 'oneshot', audioUrl: null },
+      { id: 1, key: '2', icon: '🎺', title: 'Fanfare Intro', color: '#f59e0b', synth: 'fanfare', mode: 'oneshot', audioUrl: null },
+      { id: 2, key: '3', icon: '🥁', title: 'Drum Roll Hit', color: '#ef4444', synth: 'drumroll', mode: 'oneshot', audioUrl: null },
+      { id: 3, key: '4', icon: '📯', title: 'DJ Airhorn', color: '#ec4899', synth: 'airhorn', mode: 'oneshot', audioUrl: null },
+      { id: 4, key: '5', icon: '👏', title: 'Tepuk Tangan', color: '#10b981', synth: 'applause', mode: 'oneshot', audioUrl: null },
+      { id: 5, key: '6', icon: '🥁', title: 'Ba-Dum-Tss!', color: '#06b6d4', synth: 'badumtss', mode: 'oneshot', audioUrl: null },
+      { id: 6, key: '7', icon: '❌', title: 'Buzzer Salah', color: '#dc2626', synth: 'buzzer', mode: 'oneshot', audioUrl: null },
+      { id: 7, key: '8', icon: '✨', title: 'Whoosh Transisi', color: '#8b5cf6', synth: 'whoosh', mode: 'oneshot', audioUrl: null },
+      { id: 8, key: 'Q', icon: '🎵', title: 'Custom Pad 1', color: '#6366f1', synth: 'chime', mode: 'oneshot', audioUrl: null },
+      { id: 9, key: 'W', icon: '🎤', title: 'Custom Pad 2', color: '#14b8a6', synth: 'fanfare', mode: 'oneshot', audioUrl: null },
+      { id: 10, key: 'E', icon: '🔥', title: 'Custom Pad 3', color: '#f97316', synth: 'airhorn', mode: 'oneshot', audioUrl: null },
+      { id: 11, key: 'R', icon: '🔁', title: 'BGM Loop Pad', color: '#a855f7', synth: 'applause', mode: 'loop', audioUrl: null }
+    ];
+
+    let soundPads = [];
+    let activeLoopAudios = {}; // padId -> { audio, timer }
+    let activeOneShotAudios = [];
+    let sdAutoDuckEnabled = true;
+    let sdDuckRestoreTimer = null;
+    let uploadingPadId = null;
+
+    function loadSoundPadsConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('pocketdj_sound_pads') || 'null');
+        if (Array.isArray(saved) && saved.length === DEFAULT_SOUND_PADS.length) {
+          soundPads = DEFAULT_SOUND_PADS.map((def, i) => ({
+            ...def,
+            title: saved[i].title || def.title,
+            mode: saved[i].mode || def.mode,
+            audioUrl: saved[i].audioUrl || null
+          }));
+        } else {
+          soundPads = JSON.parse(JSON.stringify(DEFAULT_SOUND_PADS));
+        }
+      } catch (e) {
+        soundPads = JSON.parse(JSON.stringify(DEFAULT_SOUND_PADS));
+      }
+      renderSoundDeckGrid();
+    }
+
+    function saveSoundPadsConfig() {
+      try {
+        const serializable = soundPads.map((p) => ({
+          title: p.title,
+          mode: p.mode,
+          audioUrl: p.audioUrl && p.audioUrl.startsWith('data:') ? p.audioUrl : null
+        }));
+        localStorage.setItem('pocketdj_sound_pads', JSON.stringify(serializable));
+      } catch (e) {
+        // Jika DataURL melebihi kuota localStorage, simpan metadata tanpa DataURL
+        const metaOnly = soundPads.map((p) => ({ title: p.title, mode: p.mode, audioUrl: null }));
+        localStorage.setItem('pocketdj_sound_pads', JSON.stringify(metaOnly));
+      }
+    }
+
+    function renderSoundDeckGrid() {
+      const grid = document.getElementById('soundPadGrid');
+      if (!grid) return;
+
+      grid.innerHTML = soundPads
+        .map((pad) => {
+          const isLooping = Boolean(activeLoopAudios[pad.id]);
+          const sourceBadge = pad.audioUrl ? 'MP3' : 'SYNTH';
+          return `
+            <div
+              id="sdPad_${pad.id}"
+              class="sd-pad ${isLooping ? 'looping' : ''}"
+              style="--pad-color: ${pad.color}"
+              onclick="triggerSoundPad(${pad.id})"
+            >
+              <div class="sd-pad-top">
+                <span class="sd-hotkey">[${pad.key}]</span>
+                <div class="sd-pad-actions" onclick="event.stopPropagation()">
+                  <button class="sd-icon-btn" title="Ubah Mode One-Shot / Loop" onclick="togglePadMode(${pad.id})">🔁</button>
+                  <button class="sd-icon-btn" title="Isi File MP3/WAV ke Pad Ini" onclick="promptPadAudioUpload(${pad.id})">📂</button>
+                  <button class="sd-icon-btn" title="Ganti Nama Pad" onclick="renameSoundPad(${pad.id})">✏️</button>
+                </div>
+              </div>
+              <div class="sd-pad-main">
+                <div class="sd-pad-icon">${pad.icon}</div>
+                <div class="sd-pad-title" title="${pad.title}">${pad.title}</div>
+              </div>
+              <div class="sd-pad-footer">
+                <span>${sourceBadge}</span>
+                <span class="sd-mode-tag ${pad.mode === 'loop' ? 'loop' : ''}">
+                  ${isLooping ? '▶ LOOPING' : pad.mode === 'loop' ? 'LOOP' : 'ONE-SHOT'}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleSdAutoDuck() {
+      sdAutoDuckEnabled = !sdAutoDuckEnabled;
+      const btn = document.getElementById('sdAutoDuckBtn');
+      btn.style.borderColor = sdAutoDuckEnabled ? '#10b981' : 'var(--border-color)';
+      btn.style.color = sdAutoDuckEnabled ? '#6ee7b7' : 'var(--text-muted)';
+      btn.textContent = sdAutoDuckEnabled ? '🎙️ Auto-Duck Musik: ON' : '🎙️ Auto-Duck Musik: OFF';
+    }
+
+    function triggerTempMusicDuck(durationMs = 1600) {
+      if (!sdAutoDuckEnabled || isTalkoverActive || !isAudioInit) return;
+
+      nodes.duckGain.gain.setTargetAtTime(0.28, audioCtx.currentTime, 0.06);
+      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        ytPlayer.setVolume(25);
+      }
+
+      clearTimeout(sdDuckRestoreTimer);
+      sdDuckRestoreTimer = setTimeout(() => {
+        if (!isTalkoverActive && isAudioInit) {
+          nodes.duckGain.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.18);
+          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            ytPlayer.setVolume(parseInt(document.getElementById('ytVolSlider').value, 10));
+          }
+        }
+      }, durationMs);
+    }
+
+    function triggerSoundPad(padId) {
+      initAudioEngine();
+      const pad = soundPads[padId];
+      if (!pad) return;
+
+      const padEl = document.getElementById(`sdPad_${padId}`);
+      if (padEl) {
+        padEl.classList.remove('firing');
+        void padEl.offsetWidth;
+        padEl.classList.add('firing');
+        setTimeout(() => padEl.classList.remove('firing'), 220);
+      }
+
+      // Jika sedang looping, klik berikutnya akan menghentikan loop
+      if (activeLoopAudios[padId]) {
+        stopSingleLoopPad(padId);
+        renderSoundDeckGrid();
+        return;
+      }
+
+      if (pad.audioUrl) {
+        const audio = new Audio(pad.audioUrl);
+        audio.volume = Math.min(1, parseFloat(document.getElementById('sdMasterVol').value));
+        if (pad.mode === 'loop') {
+          audio.loop = true;
+          audio.play().catch(() => {});
+          activeLoopAudios[padId] = { audio, timer: null };
+          renderSoundDeckGrid();
+        } else {
+          audio.play().catch(() => {});
+          activeOneShotAudios.push(audio);
+          triggerTempMusicDuck(1800);
+          audio.onended = () => {
+            activeOneShotAudios = activeOneShotAudios.filter((a) => a !== audio);
+          };
+        }
+        return;
+      }
+
+      // Built-in WebAudio Synth SFX
+      if (pad.mode === 'loop') {
+        playSynthSfx(pad.synth);
+        const intervalMs = pad.synth === 'applause' ? 1400 : 1200;
+        const timer = setInterval(() => playSynthSfx(pad.synth), intervalMs);
+        activeLoopAudios[padId] = { audio: null, timer };
+        renderSoundDeckGrid();
+      } else {
+        playSynthSfx(pad.synth);
+        triggerTempMusicDuck(1400);
+      }
+    }
+
+    function stopSingleLoopPad(padId) {
+      const entry = activeLoopAudios[padId];
+      if (!entry) return;
+      if (entry.audio) {
+        entry.audio.pause();
+        entry.audio.currentTime = 0;
+      }
+      if (entry.timer) {
+        clearInterval(entry.timer);
+      }
+      delete activeLoopAudios[padId];
+    }
+
+    function stopAllSoundPads() {
+      Object.keys(activeLoopAudios).forEach((id) => stopSingleLoopPad(id));
+      activeOneShotAudios.forEach((a) => {
+        a.pause();
+        a.currentTime = 0;
+      });
+      activeOneShotAudios = [];
+      renderSoundDeckGrid();
+    }
+
+    function togglePadMode(padId) {
+      const pad = soundPads[padId];
+      if (!pad) return;
+      stopSingleLoopPad(padId);
+      pad.mode = pad.mode === 'loop' ? 'oneshot' : 'loop';
+      saveSoundPadsConfig();
+      renderSoundDeckGrid();
+    }
+
+    function renameSoundPad(padId) {
+      const pad = soundPads[padId];
+      if (!pad) return;
+      const newName = prompt('Masukkan nama baru untuk tombol Sound Deck ini:', pad.title);
+      if (newName && newName.trim()) {
+        pad.title = newName.trim();
+        saveSoundPadsConfig();
+        renderSoundDeckGrid();
+      }
+    }
+
+    function promptPadAudioUpload(padId) {
+      uploadingPadId = padId;
+      document.getElementById('padAudioUploadInput').click();
+    }
+
+    document.getElementById('padAudioUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || uploadingPadId === null) return;
+
+      const pad = soundPads[uploadingPadId];
+      stopSingleLoopPad(uploadingPadId);
+      pad.title = file.name.replace(/\.[^/.]+$/, '').slice(0, 22);
+      pad.icon = '💿';
+
+      if (file.size <= 1500000) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pad.audioUrl = ev.target.result;
+          saveSoundPadsConfig();
+          renderSoundDeckGrid();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        pad.audioUrl = URL.createObjectURL(file);
+        saveSoundPadsConfig();
+        renderSoundDeckGrid();
+      }
+
+      e.target.value = '';
+      uploadingPadId = null;
+    });
+
+    document.getElementById('sdMasterVol').addEventListener('input', (e) => {
+      initAudioEngine();
+      const v = parseFloat(e.target.value);
+      if (nodes.sdGain) nodes.sdGain.gain.value = v;
+      document.getElementById('sdMasterVolVal').textContent = `${Math.round(v * 100)}%`;
+    });
+
+    function playSynthSfx(type) {
+      initAudioEngine();
+      const now = audioCtx.currentTime;
+      const dest = nodes.sdGain || nodes.masterGain;
+
+      if (type === 'chime') {
+        [880, 1318.5].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.38, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.9);
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.95);
+        });
+      } else if (type === 'fanfare') {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          const t = now + i * 0.13;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.24, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + (i === 3 ? 0.85 : 0.25));
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start(t);
+          osc.stop(t + 0.9);
+        });
+      } else if (type === 'drumroll') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(36, now + 0.5);
+        gain.gain.setValueAtTime(0.75, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } else if (type === 'airhorn') {
+        [370, 466, 554].forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.linearRampToValueAtTime(freq * 0.97, now + 0.55);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start(now);
+          osc.stop(now + 0.65);
+        });
+      } else if (type === 'applause') {
+        const bufferSize = audioCtx.sampleRate * 1.4;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+        }
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100;
+        filter.Q.value = 0.7;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 1.35);
+
+        whiteNoise.connect(filter);
+        filter.connect(gain);
+        gain.connect(dest);
+        whiteNoise.start(now);
+      } else if (type === 'badumtss') {
+        // Tom 1 -> Tom 2 -> Cymbal noise
+        [160, 115].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          const t = now + idx * 0.16;
+          osc.frequency.setValueAtTime(f, t);
+          osc.frequency.exponentialRampToValueAtTime(55, t + 0.14);
+          g.gain.setValueAtTime(0.5, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+          osc.connect(g);
+          g.connect(dest);
+          osc.start(t);
+          osc.stop(t + 0.16);
+        });
+        const cymLen = audioCtx.sampleRate * 0.55;
+        const cymBuf = audioCtx.createBuffer(1, cymLen, audioCtx.sampleRate);
+        const data = cymBuf.getChannelData(0);
+        for (let i = 0; i < cymLen; i++) data[i] = Math.random() * 2 - 1;
+        const src = audioCtx.createBufferSource();
+        src.buffer = cymBuf;
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 5000;
+        const cg = audioCtx.createGain();
+        cg.gain.setValueAtTime(0.32, now + 0.34);
+        cg.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        src.connect(hp);
+        hp.connect(cg);
+        cg.connect(dest);
+        src.start(now + 0.34);
+      } else if (type === 'buzzer') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(95, now);
+        gain.gain.setValueAtTime(0.42, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start(now);
+        osc.stop(now + 0.7);
+      } else if (type === 'whoosh') {
+        const len = audioCtx.sampleRate * 0.65;
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(250, now);
+        bp.frequency.exponentialRampToValueAtTime(2800, now + 0.32);
+        bp.frequency.exponentialRampToValueAtTime(300, now + 0.62);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.01, now);
+        g.gain.linearRampToValueAtTime(0.45, now + 0.3);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.64);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(dest);
+        src.start(now);
+      }
+    }
+
+    /* =========================================================
+       5. MODE 1 DECK / 2 DECK / SOUND DECK SWITCHER
+    ========================================================= */
+    let deckMode = '2'; // '1', '2', atau 'sound'
+    let queue = [];
+    let currentQueueIndex = -1;
+    let autoMixEnabled = true;
+    let isTalkoverActive = false;
+    let autoCrossfading = false;
+
+    function setDeckMode(mode, skipSave = false) {
+      deckMode = ['1', '2', 'sound'].includes(mode) ? mode : '2';
+
+      document.getElementById('btnMode1Deck').classList.toggle('active', deckMode === '1');
+      document.getElementById('btnMode2Deck').classList.toggle('active', deckMode === '2');
+      document.getElementById('btnModeSoundDeck').classList.toggle('active', deckMode === 'sound');
+
+      const soundDeckContainer = document.getElementById('soundDeckContainer');
+      const decksGrid = document.getElementById('decksGrid');
+      const deckBCard = document.getElementById('deckBCard');
+      const crossfaderBox = document.getElementById('crossfaderBox');
+      const deckALabel = document.getElementById('deckALabel');
+      const quickJingleRow = document.getElementById('quickJingleRow');
+
+      if (deckMode === 'sound') {
+        soundDeckContainer.classList.add('active');
+        decksGrid.style.display = 'none';
+        crossfaderBox.style.display = 'none';
+        quickJingleRow.style.display = 'none';
+      } else if (deckMode === '1') {
+        soundDeckContainer.classList.remove('active');
+        decksGrid.style.display = '';
+        decksGrid.classList.add('single-deck');
+        deckBCard.style.display = 'none';
+        crossfaderBox.style.display = 'none';
+        quickJingleRow.style.display = '';
+        deckALabel.textContent = 'DECK UTAMA (MODE 1 DECK)';
+
+        audioB.pause();
+        if (isAudioInit && audioCtx) {
+          nodes.gainA.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.03);
+          nodes.gainB.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+        }
+      } else {
+        soundDeckContainer.classList.remove('active');
+        decksGrid.style.display = '';
+        decksGrid.classList.remove('single-deck');
+        deckBCard.style.display = '';
+        crossfaderBox.style.display = '';
+        quickJingleRow.style.display = '';
+        deckALabel.textContent = 'DECK A (BIRU)';
+
+        updateCrossfader(parseFloat(document.getElementById('crossfader').value));
+      }
+
+      if (!skipSave) {
+        localStorage.setItem('pocketdj_deck_mode', deckMode);
+      }
+      renderQueue();
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateCrossfader(val) {
+      const cfSlider = document.getElementById('crossfader');
+      cfSlider.value = val;
+      const pctB = Math.round(val * 100);
+      const pctA = 100 - pctB;
+      document.getElementById('cfValText').textContent =
+        val === 0.5 ? 'CENTER (50 / 50)' : `A: ${pctA}% | B: ${pctB}%`;
+
+      if (isAudioInit) {
+        if (deckMode === '1') {
+          nodes.gainA.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.02);
+          nodes.gainB.gain.setTargetAtTime(0, audioCtx.currentTime, 0.02);
+        } else {
+          const gainAVal = Math.cos(val * 0.5 * Math.PI);
+          const gainBVal = Math.cos((1.0 - val) * 0.5 * Math.PI);
+          nodes.gainA.gain.setTargetAtTime(gainAVal, audioCtx.currentTime, 0.02);
+          nodes.gainB.gain.setTargetAtTime(gainBVal, audioCtx.currentTime, 0.02);
+        }
+      }
+    }
+
+    document.getElementById('crossfader').addEventListener('input', (e) => {
+      updateCrossfader(parseFloat(e.target.value));
+    });
+
+    function glideCrossfader(targetVal, durationMs = 2200) {
+      if (deckMode !== '2') return;
+      initAudioEngine();
+      const startVal = parseFloat(document.getElementById('crossfader').value);
+      const startTime = performance.now();
+      autoCrossfading = true;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / durationMs, 1);
+        const current = startVal + (targetVal - startVal) * t;
+        updateCrossfader(current);
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          autoCrossfading = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function loadTrackToDeck(deck, item, autoPlay = true) {
+      initAudioEngine();
+      if (item.type === 'youtube') {
+        playYoutubeVideo(item.videoId, item.title);
+        return;
+      }
+
+      const targetDeck = deckMode === '1' ? 'A' : deck;
+      ytControl('pause');
+
+      const audio = targetDeck === 'A' ? audioA : audioB;
+      document.getElementById(`title${targetDeck}`).textContent = item.title;
+      audio.src = item.url;
+      audio.load();
+
+      if (autoPlay) {
+        audio.play().catch(e => console.warn('Play prevented:', e));
+      }
+      renderQueue();
+    }
+
+    function togglePlay(deck) {
+      initAudioEngine();
+      const targetDeck = deckMode === '1' ? 'A' : deck;
+      const audio = targetDeck === 'A' ? audioA : audioB;
+      if (!audio.src) {
+        if (queue.length > 0) {
+          currentQueueIndex = 0;
+          loadTrackToDeck(targetDeck, queue[0], true);
+        }
+        return;
+      }
+      if (audio.paused) {
+        ytControl('pause');
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+
+    function restartDeck(deck) {
+      const targetDeck = deckMode === '1' ? 'A' : deck;
+      const audio = targetDeck === 'A' ? audioA : audioB;
+      audio.currentTime = 0;
+    }
+
+    function toggleVocalCut(deck) {
+      initAudioEngine();
+      const targetDeck = deckMode === '1' ? 'A' : deck;
+      const chain = targetDeck === 'A' ? nodes.vocalCutA : nodes.vocalCutB;
+      const isActive = chain.toggle();
+      const btn = document.getElementById(`vocalBtn${targetDeck}`);
+      btn.style.background = isActive ? 'linear-gradient(135deg,#06b6d4,#2563eb)' : '';
+      btn.textContent = isActive ? '🎤 Karaoke: ON' : '🎤 Karaoke';
+      if (isActive) applyEqPreset('karaoke');
+    }
+
+    ['A', 'B'].forEach((deck) => {
+      const audio = deck === 'A' ? audioA : audioB;
+      const seek = document.getElementById(`seek${deck}`);
+      const curTime = document.getElementById(`curTime${deck}`);
+      const durTime = document.getElementById(`durTime${deck}`);
+      const status = document.getElementById(`status${deck}`);
+
+      audio.addEventListener('play', () => {
+        status.textContent = 'PLAYING';
+        status.style.color = '#34d399';
+      });
+      audio.addEventListener('pause', () => {
+        status.textContent = 'PAUSED';
+        status.style.color = '#fbbf24';
+      });
+      audio.addEventListener('loadedmetadata', () => {
+        durTime.textContent = formatTime(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+          seek.value = (audio.currentTime / audio.duration) * 100;
+          curTime.textContent = formatTime(audio.currentTime);
+
+          const remaining = audio.duration - audio.currentTime;
+          if (
+            deckMode === '2' &&
+            autoMixEnabled &&
+            !autoCrossfading &&
+            remaining > 0 &&
+            remaining <= 4.0 &&
+            currentQueueIndex + 1 < queue.length
+          ) {
+            const nextItem = queue[currentQueueIndex + 1];
+            if (nextItem.type === 'local') {
+              currentQueueIndex++;
+              const targetDeck = deck === 'A' ? 'B' : 'A';
+              loadTrackToDeck(targetDeck, nextItem, true);
+              glideCrossfader(targetDeck === 'B' ? 1 : 0, 3500);
+            }
+          }
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        status.textContent = 'ENDED';
+        if (autoMixEnabled && currentQueueIndex + 1 < queue.length) {
+          playNextFromQueue();
+        }
+      });
+
+      seek.addEventListener('input', () => {
+        if (audio.duration) {
+          audio.currentTime = (seek.value / 100) * audio.duration;
+        }
+      });
+    });
+
+    function toggleAutoMix() {
+      autoMixEnabled = !autoMixEnabled;
+      const btn = document.getElementById('btnAutoMix');
+      btn.classList.toggle('active', autoMixEnabled);
+      btn.textContent = autoMixEnabled ? '🔁 AUTO-NEXT: ON' : '🔁 AUTO-NEXT: OFF';
+    }
+
+    function playNextFromQueue() {
+      if (queue.length === 0) return;
+      currentQueueIndex = (currentQueueIndex + 1) % queue.length;
+      const item = queue[currentQueueIndex];
+
+      if (item.type === 'youtube') {
+        audioA.pause();
+        audioB.pause();
+        playYoutubeVideo(item.videoId, item.title);
+      } else if (deckMode !== '2') {
+        loadTrackToDeck('A', item, true);
+      } else {
+        const useDeckB = !audioA.paused;
+        const targetDeck = useDeckB ? 'B' : 'A';
+        loadTrackToDeck(targetDeck, item, true);
+        glideCrossfader(targetDeck === 'B' ? 1 : 0, 2000);
+      }
+      renderQueue();
+    }
+
+    /* =========================================================
+       6. MC TALKOVER & FADE STOP
+    ========================================================= */
+    function toggleTalkover() {
+      initAudioEngine();
+      isTalkoverActive = !isTalkoverActive;
+      const btn = document.getElementById('btnTalkover');
+      btn.classList.toggle('active', isTalkoverActive);
+
+      nodes.duckGain.gain.setTargetAtTime(isTalkoverActive ? 0.18 : 1.0, audioCtx.currentTime, 0.12);
+
+      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        const normalYtVol = parseInt(document.getElementById('ytVolSlider').value, 10);
+        ytPlayer.setVolume(isTalkoverActive ? 20 : normalYtVol);
+      }
+    }
+
+    function fadeStopAll() {
+      initAudioEngine();
+      const startVol = nodes.duckGain.gain.value;
+      const startYtVol = ytPlayer && typeof ytPlayer.getVolume === 'function' ? ytPlayer.getVolume() : 85;
+      const duration = 2500;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const factor = 1 - t;
+        nodes.duckGain.gain.setValueAtTime(startVol * factor, audioCtx.currentTime);
+        if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+          ytPlayer.setVolume(Math.round(startYtVol * factor));
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          audioA.pause();
+          audioB.pause();
+          ytControl('pause');
+
+          nodes.duckGain.gain.setValueAtTime(isTalkoverActive ? 0.18 : 1.0, audioCtx.currentTime);
+          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            ytPlayer.setVolume(parseInt(document.getElementById('ytVolSlider').value, 10));
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* =========================================================
+       7. MASTER EQ SLIDERS & VISUALIZER
+    ========================================================= */
+    document.getElementById('eqLow').addEventListener('input', (e) => {
+      initAudioEngine();
+      const v = parseFloat(e.target.value);
+      nodes.eqLow.gain.value = v;
+      document.getElementById('eqLowVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
+      markCustomPreset();
+    });
+
+    document.getElementById('eqMid').addEventListener('input', (e) => {
+      initAudioEngine();
+      const v = parseFloat(e.target.value);
+      nodes.eqMid.gain.value = v;
+      document.getElementById('eqMidVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
+      markCustomPreset();
+    });
+
+    document.getElementById('eqHigh').addEventListener('input', (e) => {
+      initAudioEngine();
+      const v = parseFloat(e.target.value);
+      nodes.eqHigh.gain.value = v;
+      document.getElementById('eqHighVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
+      markCustomPreset();
+    });
+
+    document.getElementById('masterVol').addEventListener('input', (e) => {
+      initAudioEngine();
+      const v = parseFloat(e.target.value);
+      nodes.masterGain.gain.value = v;
+      document.getElementById('masterVolVal').textContent = `${Math.round(v * 100)}%`;
+    });
+
+    function drawVisualizer() {
+      const canvas = document.getElementById('visualizer');
+      const ctx2d = canvas.getContext('2d');
+      const bufferLength = nodes.analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function render() {
+        requestAnimationFrame(render);
+        nodes.analyser.getByteFrequencyData(dataArray);
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+        const barWidth = (canvas.width / bufferLength) * 1.4;
+        let x = 0;
+        for (let i = 0; i < bufferLength; i++) {
+          const barHeight = (dataArray[i] / 255) * canvas.height;
+          ctx2d.fillStyle = i % 2 === 0 ? '#3b82f6' : '#ef4444';
+          ctx2d.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
+          x += barWidth;
+        }
+      }
+      render();
+    }
+
+    /* =========================================================
+       8. PLAYLIST QUEUE MANAGEMENT & BACKUP
+    ========================================================= */
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      files.forEach((file) => {
+        queue.push({
+          type: 'local',
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          url: URL.createObjectURL(file)
+        });
+      });
+      renderQueue();
+      e.target.value = '';
+    });
+
+    function addYoutubeToQueue(videoId, title) {
+      const cleanId = extractYoutubeId(videoId) || videoId;
+      queue.push({
+        type: 'youtube',
+        videoId: cleanId,
+        title
+      });
+      saveYoutubeQueueToStorage();
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const list = document.getElementById('queueList');
+      document.getElementById('queueCount').textContent = queue.length;
+
+      if (queue.length === 0) {
+        list.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:18px;font-size:0.84rem;">
+          Belum ada lagu di antrean. Tambahkan file audio lokal atau lagu karaoke YouTube.
+        </div>`;
+        return;
+      }
+
+      list.innerHTML = queue
+        .map((item, idx) => {
+          let actionButtons = '';
+          if (item.type === 'youtube') {
+            actionButtons = `<button class="mini-btn" onclick="playFromQueue(${idx}, 'YT')">▶ YT</button>`;
+          } else if (deckMode !== '2') {
+            actionButtons = `<button class="mini-btn" onclick="playFromQueue(${idx}, 'A')">▶ Putar</button>`;
+          } else {
+            actionButtons = `<button class="mini-btn" onclick="playFromQueue(${idx}, 'A')">Deck A</button>
+                             <button class="mini-btn" onclick="playFromQueue(${idx}, 'B')">Deck B</button>`;
+          }
+
+          return `
+            <div class="queue-item ${idx === currentQueueIndex ? 'playing' : ''}">
+              <span class="queue-tag ${item.type === 'youtube' ? 'yt' : ''}">
+                ${item.type === 'youtube' ? 'YT' : 'MP3'}
+              </span>
+              <div class="queue-name" title="${item.title}">${idx + 1}. ${item.title}</div>
+              ${actionButtons}
+              <button class="mini-btn" onclick="moveQueue(${idx}, -1)">↑</button>
+              <button class="mini-btn" onclick="moveQueue(${idx}, 1)">↓</button>
+              <button class="mini-btn del" onclick="removeQueue(${idx})">✕</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function playFromQueue(idx, target) {
+      currentQueueIndex = idx;
+      const item = queue[idx];
+      if (target === 'YT') {
+        audioA.pause();
+        audioB.pause();
+        playYoutubeVideo(item.videoId, item.title);
+      } else if (deckMode !== '2') {
+        loadTrackToDeck('A', item, true);
+      } else {
+        loadTrackToDeck(target, item, true);
+        glideCrossfader(target === 'B' ? 1 : 0, 1200);
+      }
+      renderQueue();
+    }
+
+    function moveQueue(idx, dir) {
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= queue.length) return;
+      [queue[idx], queue[newIdx]] = [queue[newIdx], queue[idx]];
+      saveYoutubeQueueToStorage();
+      renderQueue();
+    }
+
+    function removeQueue(idx) {
+      queue.splice(idx, 1);
+      if (currentQueueIndex >= queue.length) currentQueueIndex = queue.length - 1;
+      saveYoutubeQueueToStorage();
+      renderQueue();
+    }
+
+    function clearQueue() {
+      queue = [];
+      currentQueueIndex = -1;
+      saveYoutubeQueueToStorage();
+      renderQueue();
+    }
+
+    function saveYoutubeQueueToStorage() {
+      const ytOnly = queue.filter((q) => q.type === 'youtube');
+      localStorage.setItem('pocketdj_yt_queue', JSON.stringify(ytOnly));
+    }
+
+    function loadSavedYoutubeQueue() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('pocketdj_yt_queue') || '[]');
+        if (Array.isArray(saved) && saved.length > 0) {
+          queue = [...saved];
+          renderQueue();
+        }
+      } catch (e) {}
+    }
+
+    function exportPlaylistJSON() {
+      const ytOnly = queue.filter((q) => q.type === 'youtube');
+      const blob = new Blob([JSON.stringify(ytOnly, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'playlist-pocketdj-acara.json';
+      a.click();
+    }
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (Array.isArray(imported)) {
+            queue = [...queue, ...imported];
+            saveYoutubeQueueToStorage();
+            renderQueue();
+          }
+        } catch (err) {
+          alert('Format file JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    /* =========================================================
+       9. YOUTUBE PLAYER (OPERATOR + SINGER SYNC)
+    ========================================================= */
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let pendingYoutubeVideo = null;
+    let currentYoutubeId = null;
+    let currentYoutubeTitle = '';
+
+    let singerYtPlayer = null;
+    let singerPlayerReady = false;
+    let singerMuted = true;
+    let latestRemoteState = null;
+
+    function extractYoutubeId(input) {
+      if (!input) return null;
+      const regExp = /(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|v\/)|youtu\.be\/|v=)([a-zA-Z0-9_-]{11})/;
+      const match = String(input).match(regExp);
+      if (match) return match[1];
+      if (/^[a-zA-Z0-9_-]{11}$/.test(String(input).trim())) return String(input).trim();
+      return null;
+    }
+
+    function onYouTubeIframeAPIReady() {
+      if (isSingerMode) {
+        initSingerYtPlayer();
+      } else {
+        initYtApiPlayer(currentYoutubeId);
+      }
+    }
+
+    function initYtApiPlayer(videoId) {
+      const vars = {
+        autoplay: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1
+      };
+      if (window.location.protocol && window.location.protocol.startsWith('http')) {
+        vars.origin = window.location.origin;
+      }
+
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '100%',
+        width: '100%',
+        videoId: videoId || undefined,
+        playerVars: vars,
+        events: {
+          onReady: (event) => {
+            ytApiReady = true;
+            event.target.setVolume(parseInt(document.getElementById('ytVolSlider').value, 10));
+            if (pendingYoutubeVideo) {
+              event.target.loadVideoById(pendingYoutubeVideo);
+              pendingYoutubeVideo = null;
+            } else if (videoId) {
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              audioA.pause();
+              audioB.pause();
+              broadcastYoutubeState(true);
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              broadcastYoutubeState(false);
+            } else if (event.data === YT.PlayerState.ENDED) {
+              broadcastYoutubeState(false);
+              if (autoMixEnabled && currentQueueIndex + 1 < queue.length) {
+                playNextFromQueue();
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDirectIframeFallback(videoId) {
+      const container = document.getElementById('ytPlayerContainer');
+      const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
+      container.innerHTML = `<iframe
+        id="ytFallbackFrame"
+        src="${embedUrl}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>`;
+      ytPlayer = null;
+      ytApiReady = false;
+    }
+
+    document.getElementById('ytVolSlider').addEventListener('input', (e) => {
+      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        ytPlayer.setVolume(parseInt(e.target.value, 10));
+      }
+    });
+
+    function ytControl(action) {
+      if (ytPlayer && ytApiReady && typeof ytPlayer.playVideo === 'function') {
+        if (action === 'play') {
+          audioA.pause();
+          audioB.pause();
+          ytPlayer.playVideo();
+          broadcastYoutubeState(true);
+        } else if (action === 'pause') {
+          ytPlayer.pauseVideo();
+          broadcastYoutubeState(false);
+        } else if (action === 'restart') {
+          ytPlayer.seekTo(0);
+          ytPlayer.playVideo();
+          broadcastYoutubeState(true);
+        }
+        return;
+      }
+
+      const frame = document.getElementById('ytFallbackFrame');
+      if (frame && frame.contentWindow) {
+        const func = action === 'play' ? 'playVideo' : action === 'pause' ? 'pauseVideo' : 'seekTo';
+        const args = action === 'restart' ? [0, true] : [];
+        if (action === 'play') {
+          audioA.pause();
+          audioB.pause();
+        }
+        frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+      }
+    }
+
+    function playYoutubeVideo(rawId, title = 'YouTube Karaoke') {
+      const cleanId = extractYoutubeId(rawId);
+      if (!cleanId) {
+        alert('ID Video YouTube tidak valid.');
+        return;
+      }
+
+      currentYoutubeId = cleanId;
+      currentYoutubeTitle = title;
+      audioA.pause();
+      audioB.pause();
+
+      const banner = document.getElementById('ytNowPlaying');
+      banner.textContent = `▶ Memutar YT: ${title}`;
+
+      if (ytPlayer && ytApiReady && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById(cleanId);
+        ytPlayer.playVideo();
+      } else if (window.YT && typeof YT.Player === 'function' && document.getElementById('ytPlayer')) {
+        pendingYoutubeVideo = cleanId;
+        initYtApiPlayer(cleanId);
+      } else {
+        renderDirectIframeFallback(cleanId);
+      }
+
+      broadcastYoutubeState(true);
+    }
+
+    /* --- PLAYER HP PENYANYI --- */
+    function initSingerYtPlayer() {
+      const vars = {
+        autoplay: 1,
+        mute: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1
+      };
+      if (window.location.protocol && window.location.protocol.startsWith('http')) {
+        vars.origin = window.location.origin;
+      }
+
+      singerYtPlayer = new YT.Player('singerYtPlayer', {
+        height: '100%',
+        width: '100%',
+        playerVars: vars,
+        events: {
+          onReady: (event) => {
+            singerPlayerReady = true;
+            event.target.mute();
+            if (latestRemoteState) {
+              applyRemoteStateToSinger(latestRemoteState);
+            }
+          }
+        }
+      });
+    }
+
+    function applyRemoteStateToSinger(state) {
+      latestRemoteState = state;
+      if (!state || !state.videoId) return;
+
+      document.getElementById('singerSongTitle').textContent = state.title || 'Karaoke Live';
+      const overlay = document.getElementById('singerWaitOverlay');
+      if (overlay) overlay.style.display = 'none';
+
+      if (!singerPlayerReady || !singerYtPlayer || typeof singerYtPlayer.loadVideoById !== 'function') {
+        return;
+      }
+
+      const elapsed = state.isPlaying ? Math.max(0, (Date.now() - (state.sentAt || Date.now())) / 1000) : 0;
+      const targetTime = (state.time || 0) + elapsed;
+
+      const currentUrl = singerYtPlayer.getVideoUrl ? singerYtPlayer.getVideoUrl() : '';
+      const isDifferentVideo = !currentUrl.includes(state.videoId);
+
+      if (isDifferentVideo) {
+        if (singerMuted) singerYtPlayer.mute();
+        singerYtPlayer.loadVideoById({
+          videoId: state.videoId,
+          startSeconds: targetTime
+        });
+        if (!state.isPlaying) {
+          setTimeout(() => singerYtPlayer.pauseVideo(), 600);
+        }
+        return;
+      }
+
+      const localTime = singerYtPlayer.getCurrentTime ? singerYtPlayer.getCurrentTime() : 0;
+      if (Math.abs(localTime - targetTime) > 1.2) {
+        singerYtPlayer.seekTo(targetTime, true);
+      }
+
+      const pState = singerYtPlayer.getPlayerState ? singerYtPlayer.getPlayerState() : -1;
+      if (state.isPlaying && pState !== YT.PlayerState.PLAYING) {
+        if (singerMuted) singerYtPlayer.mute();
+        singerYtPlayer.playVideo();
+      } else if (!state.isPlaying && pState === YT.PlayerState.PLAYING) {
+        singerYtPlayer.pauseVideo();
+      }
+    }
+
+    function tapToUnlockSingerPlayer() {
+      requestWakeLock();
+      document.getElementById('singerWaitOverlay').style.display = 'none';
+      if (singerPlayerReady && singerYtPlayer && latestRemoteState) {
+        applyRemoteStateToSinger(latestRemoteState);
+      }
+    }
+
+    function toggleSingerMute() {
+      singerMuted = !singerMuted;
+      const btn = document.getElementById('singerMuteBtn');
+      if (singerYtPlayer && singerPlayerReady) {
+        if (singerMuted) {
+          singerYtPlayer.mute();
+          btn.textContent = '🔇 Muted (Anti-Gema)';
+        } else {
+          singerYtPlayer.unMute();
+          singerYtPlayer.setVolume(80);
+          btn.textContent = '🔊 Suara HP: ON';
+        }
+      }
+    }
+
+    function exitSingerMode() {
+      window.location.href = window.location.origin + window.location.pathname;
+    }
+
+    /* --- PENCARIAN YOUTUBE --- */
+    function quickKaraokeAppend() {
+      const inp = document.getElementById('ytSearchInput');
+      if (!inp.value.toLowerCase().includes('karaoke')) {
+        inp.value = `${inp.value.trim()} karaoke`.trim();
+      }
+      handleYoutubeSearch();
+    }
+
+    function openYoutubeExternal() {
+      const q = encodeURIComponent(document.getElementById('ytSearchInput').value.trim() || 'karaoke indonesia');
+      window.open(`https://www.youtube.com/results?search_query=${q}`, '_blank');
+    }
+
+    function toggleTheaterMode() {
+      document.getElementById('ytPlayerWrap').classList.toggle('theater');
+    }
+
+    async function handleYoutubeSearch() {
+      const raw = document.getElementById('ytSearchInput').value.trim();
+      if (!raw) return;
+
+      const resultsBox = document.getElementById('ytResults');
+      const directId = extractYoutubeId(raw);
+
+      if (directId) {
+        playYoutubeVideo(directId, `Video YouTube (${directId})`);
+        resultsBox.innerHTML = `
+          <div class="yt-item">
+            <img src="https://i.ytimg.com/vi/${directId}/mqdefault.jpg" alt="thumb" />
+            <div class="yt-item-info">
+              <div class="yt-item-title">Link YouTube Dimuat (${directId})</div>
+              <div class="yt-item-sub">Terkirim otomatis ke layar penyanyi</div>
+            </div>
+            <button class="mini-btn" onclick="addYoutubeToQueue('${directId}', 'YouTube (${directId})')">+ Antrean</button>
+          </div>
+        `;
+        return;
+      }
+
+      resultsBox.innerHTML = `<div style="text-align:center;padding:14px;font-size:0.82rem;color:#38bdf8;">⏳ Mencari "${raw}" secara online...</div>`;
+
+      const pipedInstances = [
+        'https://pipedapi.kavin.rocks',
+        'https://pipedapi.adminforge.de',
+        'https://api.piped.private.coffee'
+      ];
+
+      let items = null;
+      for (const base of pipedInstances) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4500);
+          const res = await fetch(`${base}/search?q=${encodeURIComponent(raw)}&filter=videos`, {
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.items) && data.items.length > 0) {
+              items = data.items.slice(0, 8);
+              break;
+            }
+          }
+        } catch (err) {
+          continue;
+        }
+      }
+
+      if (!items) {
+        resultsBox.innerHTML = `
+          <div style="padding:12px;background:var(--bg-card);border-radius:10px;font-size:0.8rem;color:var(--text-muted);line-height:1.5;">
+            Server pencarian cepat sedang sibuk. Klik tombol <b>↗ Buka Tab YouTube</b> di atas, salin link videonya, lalu tempel di kolom pencarian untuk langsung memutar!
+          </div>
+        `;
+        return;
+      }
+
+      resultsBox.innerHTML = items
+        .map((vid) => {
+          const id = extractYoutubeId(vid.url || '') || '';
+          const safeTitle = (vid.title || 'Lagu YouTube').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          const thumb = vid.thumbnail || `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+          return `
+            <div class="yt-item">
+              <img src="${thumb}" alt="thumb" />
+              <div class="yt-item-info">
+                <div class="yt-item-title" title="${safeTitle}">${vid.title}</div>
+                <div class="yt-item-sub">${vid.uploaderName || 'YouTube'} • ${formatTime(vid.duration || 0)}</div>
+              </div>
+              <button class="mini-btn" onclick="playYoutubeVideo('${id}', '${safeTitle}')">▶ Putar</button>
+              <button class="mini-btn" onclick="addYoutubeToQueue('${id}', '${safeTitle}')">+ Antrean</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /* =========================================================
+       10. KEYBOARD SHORTCUTS (DECK + SOUND DECK HOTKEYS)
+    ========================================================= */
+    const PAD_HOTKEY_MAP = {
+      Digit1: 0,
+      Digit2: 1,
+      Digit3: 2,
+      Digit4: 3,
+      Digit5: 4,
+      Digit6: 5,
+      Digit7: 6,
+      Digit8: 7,
+      KeyQ: 8,
+      KeyW: 9,
+      KeyE: 10,
+      KeyR: 11
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (isSingerMode || e.target.tagName === 'INPUT') return;
+
+      if (deckMode === 'sound' && Object.prototype.hasOwnProperty.call(PAD_HOTKEY_MAP, e.code)) {
+        e.preventDefault();
+        triggerSoundPad(PAD_HOTKEY_MAP[e.code]);
+        return;
+      }
+
+      if (e.code === 'KeyT') {
+        e.preventDefault();
+        toggleTalkover();
+      } else if (e.code === 'KeyF') {
+        e.preventDefault();
+        fadeStopAll();
+      } else if (e.code === 'KeyN') {
+        e.preventDefault();
+        playNextFromQueue();
+      } else if (e.code === 'Escape') {
+        stopAllSoundPads();
+      }
+    });
+
+    if (!isSingerMode) {
+      loadSoundPadsConfig();
+      const savedMode = localStorage.getItem('pocketdj_deck_mode') || '2';
+      setDeckMode(savedMode, true);
+      loadSavedYoutubeQueue();
+      const savedPreset = localStorage.getItem('pocketdj_eq_preset') || 'flat';
+      applyEqPreset(savedPreset, true);
+    }
+    initRealtimeSync();
+  </script>
+</body>
+</html>
