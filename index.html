@@ -40,6 +40,25 @@
       user-select: none;
     }
 
+    /* BANNER KHUSUS MODE REMOTE (?remote=XXXX) */
+    .remote-mode-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #4c1d95, #1e3a8a);
+      border: 1px solid #8b5cf6;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .remote-mode-bar.active {
+      display: flex;
+    }
+
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -110,12 +129,6 @@
       background: rgba(16, 185, 129, 0.1);
     }
 
-    .badge.warn {
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.1);
-    }
-
     .dot {
       width: 8px;
       height: 8px;
@@ -165,7 +178,7 @@
       gap: 8px;
     }
 
-    /* MODE SWITCHER (1 DECK / 2 DECK / SOUND DECK) */
+    /* MODE SWITCHER */
     .mode-switch-group {
       display: inline-flex;
       background: #080d19;
@@ -188,9 +201,7 @@
       transition: all 0.16s ease;
     }
 
-    .mode-btn:hover {
-      color: #fff;
-    }
+    .mode-btn:hover { color: #fff; }
 
     .mode-btn.active {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
@@ -211,9 +222,7 @@
     }
 
     @media (max-width: 640px) {
-      .master-actions {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .master-actions { grid-template-columns: repeat(2, 1fr); }
     }
 
     .btn {
@@ -233,14 +242,8 @@
       border: 1px solid var(--border-color);
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.12);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    .btn:active { transform: translateY(1px); }
 
     .btn-blue {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
@@ -252,6 +255,12 @@
       background: linear-gradient(135deg, #dc2626, #b91c1c);
       border-color: #ef4444;
       box-shadow: 0 4px 12px var(--red-glow);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border-color: #a78bfa;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
     }
 
     .btn-talkover.active {
@@ -281,9 +290,7 @@
       margin-bottom: 14px;
     }
 
-    .sound-deck-container.active {
-      display: block;
-    }
+    .sound-deck-container.active { display: block; }
 
     .sd-toolbar {
       display: flex;
@@ -303,9 +310,7 @@
     }
 
     @media (max-width: 640px) {
-      .sd-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .sd-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .sd-pad {
@@ -323,10 +328,7 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .sd-pad:hover {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-    }
+    .sd-pad:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
     .sd-pad:active,
     .sd-pad.firing {
@@ -364,10 +366,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .sd-pad-actions {
-      display: flex;
-      gap: 3px;
-    }
+    .sd-pad-actions { display: flex; gap: 3px; }
 
     .sd-icon-btn {
       border: none;
@@ -379,22 +378,10 @@
       cursor: pointer;
     }
 
-    .sd-icon-btn:hover {
-      color: #fff;
-      background: #2563eb;
-    }
+    .sd-icon-btn:hover { color: #fff; background: #2563eb; }
 
-    .sd-pad-main {
-      text-align: center;
-      margin: 2px 0 6px;
-    }
-
-    .sd-pad-icon {
-      font-size: 1.35rem;
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-
+    .sd-pad-main { text-align: center; margin: 2px 0 6px; }
+    .sd-pad-icon { font-size: 1.35rem; line-height: 1.2; margin-bottom: 3px; }
     .sd-pad-title {
       font-size: 0.78rem;
       font-weight: 800;
@@ -434,14 +421,10 @@
       margin-bottom: 14px;
     }
 
-    .decks-grid.single-deck {
-      grid-template-columns: 1fr;
-    }
+    .decks-grid.single-deck { grid-template-columns: 1fr; }
 
     @media (max-width: 720px) {
-      .decks-grid {
-        grid-template-columns: 1fr;
-      }
+      .decks-grid { grid-template-columns: 1fr; }
     }
 
     .deck {
@@ -573,9 +556,7 @@
     }
 
     @media (max-width: 600px) {
-      .bpm-btn-row {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .bpm-btn-row { grid-template-columns: repeat(3, 1fr); }
     }
 
     .bpm-step-btn {
@@ -591,10 +572,7 @@
       text-align: center;
     }
 
-    .bpm-step-btn:hover {
-      border-color: #38bdf8;
-      background: #172544;
-    }
+    .bpm-step-btn:hover { border-color: #38bdf8; background: #172544; }
 
     .bpm-step-btn.tap {
       background: linear-gradient(135deg, #0284c7, #2563eb);
@@ -634,9 +612,7 @@
     }
 
     @media (max-width: 540px) {
-      .preset-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .preset-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .btn-preset {
@@ -652,10 +628,7 @@
       text-align: center;
     }
 
-    .btn-preset:hover {
-      border-color: var(--blue-primary);
-      color: var(--text-main);
-    }
+    .btn-preset:hover { border-color: var(--blue-primary); color: var(--text-main); }
 
     .btn-preset.active {
       background: linear-gradient(135deg, #2563eb, #0284c7);
@@ -730,6 +703,24 @@
     .btn-pad:hover { border-color: var(--cyan-accent); }
 
     /* YOUTUBE KARAOKE SECTION */
+    .yt-fx-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+
+    .yt-fx-banner.connected {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.12));
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
     .yt-search-row {
       display: flex;
       gap: 8px;
@@ -774,19 +765,19 @@
     .yt-fx-status {
       font-size: 0.68rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .yt-fx-status.direct {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
+    .yt-fx-status.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
     .yt-player-wrap {
@@ -832,10 +823,10 @@
       margin-bottom: 10px;
     }
 
-    /* DUAL SCREEN SHARE BOX */
+    /* MULTI-DEVICE SHARE BOX (LAYAR PENYANYI & REMOTE KONTROL HP) */
     .share-lyric-box {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(139, 92, 246, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.4);
       border-radius: 12px;
       padding: 11px 12px;
       margin-bottom: 10px;
@@ -868,9 +859,7 @@
       text-align: center;
     }
 
-    .qr-drawer.open {
-      display: block;
-    }
+    .qr-drawer.open { display: block; }
 
     #qrCodeBox {
       display: inline-block;
@@ -914,10 +903,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .yt-item-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
+    .yt-item-sub { font-size: 0.72rem; color: var(--text-muted); }
 
     .playlist-toolbar {
       display: flex;
@@ -987,6 +973,8 @@
 
     .mini-btn:hover { background: var(--blue-primary); }
     .mini-btn.del:hover { background: var(--red-primary); }
+    .mini-btn.purple { border-color: rgba(167, 139, 250, 0.5); color: #ddd6fe; }
+    .mini-btn.purple:hover { background: #7c3aed; color: #fff; }
 
     .close-theater-btn {
       display: none;
@@ -996,12 +984,10 @@
       z-index: 10000;
     }
 
-    .yt-player-wrap.theater + .close-theater-btn {
-      display: inline-flex;
-    }
+    .yt-player-wrap.theater + .close-theater-btn { display: inline-flex; }
 
-    /* SINGER TELEPROMPTER MODE (?layar=XXXX) */
-    #singerModeScreen {
+    /* OVERLAY FULLSCREEN UNTUK HP PENYANYI (?layar) & TAB SUMBER AUDIO YT (?ytdeck) */
+    .full-screen-mode {
       display: none;
       position: fixed;
       inset: 0;
@@ -1010,22 +996,20 @@
       flex-direction: column;
     }
 
-    #singerModeScreen.active {
-      display: flex;
-    }
+    .full-screen-mode.active { display: flex; }
 
-    .singer-hud {
+    .hud-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 14px;
-      background: rgba(15, 23, 42, 0.92);
+      padding: 9px 14px;
+      background: rgba(15, 23, 42, 0.96);
       border-bottom: 1px solid #1e293b;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
 
-    .singer-video-area {
+    .video-fill-area {
       flex: 1;
       position: relative;
       width: 100%;
@@ -1033,12 +1017,13 @@
       background: #000;
     }
 
-    #singerYtPlayer {
+    #singerYtPlayer,
+    #ytDeckSourcePlayer {
       width: 100%;
       height: 100%;
     }
 
-    .singer-wait-overlay {
+    .wait-overlay {
       position: absolute;
       inset: 0;
       display: flex;
@@ -1054,9 +1039,9 @@
 </head>
 <body>
 
-  <!-- LAYAR KHUSUS HP PENYANYI -->
-  <div id="singerModeScreen">
-    <div class="singer-hud">
+  <!-- MODE 1: LAYAR KHUSUS HP PENYANYI (?layar=XXXX) -->
+  <div id="singerModeScreen" class="full-screen-mode">
+    <div class="hud-bar">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;">
         <span id="singerSyncDot" style="color:#34d399;font-weight:800;">● LIVE SYNC</span>
         <span id="singerSongTitle" style="color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
@@ -1065,15 +1050,15 @@
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
         <button id="singerMuteBtn" class="mini-btn" onclick="toggleSingerMute()">🔇 Muted (Anti-Gema)</button>
-        <button class="mini-btn del" onclick="exitSingerMode()">Keluar</button>
+        <button class="mini-btn del" onclick="exitSpecialMode()">Keluar</button>
       </div>
     </div>
 
-    <div class="singer-video-area">
-      <div id="singerWaitOverlay" class="singer-wait-overlay">
+    <div class="video-fill-area">
+      <div id="singerWaitOverlay" class="wait-overlay">
         <img src="icon-pocketdj.png" alt="Logo" style="width:68px;height:68px;border-radius:50%;margin-bottom:14px;" onerror="this.style.display='none'"/>
         <h2 style="font-size:1.2rem;margin-bottom:6px;">Layar Lirik Karaoke Penyanyi</h2>
-        <p id="singerWaitSub" style="font-size:0.86rem;color:#94a3b8;max-width:340px;margin-bottom:16px;">
+        <p style="font-size:0.86rem;color:#94a3b8;max-width:340px;margin-bottom:16px;">
           Terhubung ke Room <b id="singerRoomLabel">-</b>. Lirik akan otomatis muncul dan berjalan saat Operator memutar lagu.
         </p>
         <button class="btn btn-blue" onclick="tapToUnlockSingerPlayer()">👆 Ketuk Layar untuk Siapkan Video</button>
@@ -1082,7 +1067,47 @@
     </div>
   </div>
 
-  <!-- TAMPILAN UTAMA OPERATOR -->
+  <!-- MODE 2: TAB SUMBER AUDIO YOUTUBE UNTUK WEBAUDIO EQ (?ytdeck=1) -->
+  <div id="ytDeckSourceScreen" class="full-screen-mode">
+    <div class="hud-bar">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span style="color:#38bdf8;font-weight:800;">🎛️ YOUTUBE AUDIO SOURCE (JANGAN TUTUP TAB INI)</span>
+        <span id="ytDeckSourceTitle" style="color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          Siap menerima perintah dari Mixer Utama...
+        </span>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <span style="font-size:0.72rem;color:#6ee7b7;font-weight:700;">Audio diproses oleh EQ Mixer Utama</span>
+      </div>
+    </div>
+    <div class="video-fill-area">
+      <div id="ytDeckWaitOverlay" class="wait-overlay">
+        <h2 style="font-size:1.2rem;margin-bottom:8px;color:#38bdf8;">Tab Sumber Audio YouTube Siap!</h2>
+        <p style="font-size:0.86rem;color:#94a3b8;max-width:420px;line-height:1.5;">
+          Kembali ke tab <b>PocketDJ Pro</b> utama, pilih tab ini pada dialog Chrome dengan sakelar <b>"Bagikan juga audio tab"</b> aktif, lalu putar lagu seperti biasa. Semua FX &amp; EQ akan langsung bekerja!
+        </p>
+      </div>
+      <div id="ytDeckSourcePlayer"></div>
+    </div>
+  </div>
+
+  <!-- BANNER INDIKATOR SAAT DIBUKA SEBAGAI HP REMOTE KONTROL (?remote=XXXX) -->
+  <div id="remoteModeBanner" class="remote-mode-bar">
+    <div>
+      <div style="font-size:0.86rem;font-weight:800;color:#fff;">
+        📱 MODE REMOTE KONTROL HP (Room <span id="remoteRoomBannerCode">----</span>)
+      </div>
+      <div style="font-size:0.74rem;color:#ddd6fe;">
+        Semua perubahan EQ, Tempo/BPM, Sound Deck, dan Antrean Playlist langsung berjalan di Perangkat Utama (Mixer).
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="mini-btn" onclick="requestFullSyncFromHost()">🔄 Refresh Sync</button>
+      <button class="mini-btn del" onclick="exitSpecialMode()">Keluar Remote</button>
+    </div>
+  </div>
+
+  <!-- TAMPILAN UTAMA OPERATOR / REMOTE -->
   <header class="topbar">
     <div class="brand">
       <img
@@ -1309,7 +1334,7 @@
           <button class="mini-btn del" onclick="clearQueue()">Hapus Semua</button>
         </div>
 
-        <div class="playlist-toolbar">
+        <div id="localPlaylistToolbar" class="playlist-toolbar">
           <label class="btn btn-blue" style="cursor:pointer;">
             📂 Tambah File Audio (MP3/WAV)
             <input type="file" id="fileInput" accept="audio/*" multiple hidden />
@@ -1329,7 +1354,7 @@
       </div>
     </div>
 
-    <!-- KOLOM KANAN: YOUTUBE ONLINE KARAOKE & BAGIKAN LAYAR PENYANYI -->
+    <!-- KOLOM KANAN: YOUTUBE ONLINE KARAOKE & BAGIKAN LAYAR / REMOTE HP -->
     <div>
       <div class="panel">
         <div class="panel-header">
@@ -1337,26 +1362,44 @@
           <span style="font-size:0.75rem;color:#f87171;font-weight:700;">LIVE ONLINE</span>
         </div>
 
-        <!-- PANEL BAGIKAN LIRIK REAL-TIME KE HP PENYANYI -->
-        <div class="share-lyric-box">
+        <!-- BANNER HUBUNGKAN FX & EQ KE YOUTUBE (HANYA HOST) -->
+        <div id="ytFxBanner" class="yt-fx-banner">
+          <div style="flex:1;min-width:190px;">
+            <div id="ytFxBannerTitle" style="font-size:0.78rem;font-weight:800;color:#fcd34d;">
+              ⚡ FX &amp; EQ YouTube Belum Terhubung
+            </div>
+            <div id="ytFxBannerSub" style="font-size:0.7rem;color:var(--text-muted);">
+              Klik tombol di samping lalu pilih tab sumber audio dengan "Bagikan juga audio tab" aktif.
+            </div>
+          </div>
+          <button id="btnConnectYtFx" class="btn btn-blue" style="padding:7px 12px;font-size:0.76rem;" onclick="connectYoutubeTabAudioFx()">
+            🎛️ Hubungkan FX YouTube
+          </button>
+        </div>
+
+        <!-- PANEL BAGIKAN KE HP LAIN: (1) LAYAR LIRIK PENYANYI & (2) REMOTE KONTROL HP -->
+        <div id="multiShareBox" class="share-lyric-box">
           <div class="share-lyric-top">
             <div>
-              <div style="font-size:0.78rem;font-weight:800;color:#6ee7b7;">📺 BAGIKAN LIRIK KE HP PENYANYI (REAL-TIME)</div>
+              <div style="font-size:0.78rem;font-weight:800;color:#6ee7b7;">📡 BAGIKAN KE HP LAIN (REAL-TIME SYNC)</div>
               <div style="font-size:0.72rem;color:var(--text-muted);">Room: <span id="roomCodeDisplay" class="room-pill">----</span></div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="mini-btn" onclick="toggleQrDrawer()">📲 QR / Link Penyanyi</button>
-              <button class="mini-btn" onclick="copySingerLink()">📋 Salin Link</button>
-              <button class="mini-btn" onclick="forceSyncNow()" title="Kirim ulang posisi detik lagu sekarang">🔄 Sync</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="mini-btn" onclick="openShareQr('singer')">📺 QR Layar Lirik</button>
+              <button class="mini-btn purple" onclick="openShareQr('remote')">📱 QR Remote Kontrol</button>
+              <button class="mini-btn" onclick="forceSyncNow()" title="Kirim ulang sinkronisasi sekarang">🔄 Sync</button>
             </div>
           </div>
 
           <div id="qrDrawer" class="qr-drawer">
+            <div id="qrShareBadge" style="font-size:0.78rem;font-weight:800;color:#6ee7b7;margin-bottom:8px;"></div>
             <div id="qrCodeBox"></div>
-            <div id="singerLinkText" style="font-size:0.74rem;color:#38bdf8;word-break:break-all;margin-bottom:6px;"></div>
-            <div style="font-size:0.72rem;color:var(--text-muted);">
-              Scan QR di atas pakai HP penyanyi. Suara di HP penyanyi otomatis di-mute agar tidak menggema.
+            <div id="shareLinkText" style="font-size:0.74rem;color:#38bdf8;word-break:break-all;margin-bottom:8px;"></div>
+            <div style="display:flex;justify-content:center;gap:8px;margin-bottom:6px;">
+              <button class="mini-btn" onclick="copyCurrentShareLink()">📋 Salin Link</button>
+              <button class="mini-btn del" onclick="document.getElementById('qrDrawer').classList.remove('open')">✖ Tutup QR</button>
             </div>
+            <div id="qrShareDesc" style="font-size:0.72rem;color:var(--text-muted);"></div>
           </div>
         </div>
 
@@ -1380,8 +1423,8 @@
 
         <div class="yt-now-playing">
           <span id="ytNowPlaying" class="yt-now-title">Status YT: Siap — pilih lagu di bawah atau tempel link YouTube</span>
-          <span id="ytFxStatusBadge" class="yt-fx-status" onclick="toggleYoutubeFxBridge()" title="Klik untuk beralih antara WebAudio FX dan Direct YouTube">
-            🎛️ FX YT: WebAudio EQ
+          <span id="ytFxStatusBadge" class="yt-fx-status" onclick="connectYoutubeTabAudioFx()" title="Klik untuk hubungkan audio YouTube ke EQ & FX">
+            ⚡ FX YT: Direct
           </span>
         </div>
 
@@ -1392,9 +1435,6 @@
         </div>
         <button class="btn btn-red close-theater-btn" onclick="toggleTheaterMode()">✖ Tutup Layar Penuh</button>
 
-        <!-- Hidden CORS Audio Element untuk Memproses Suara YouTube ke WebAudio EQ -->
-        <audio id="ytStreamAudio" crossorigin="anonymous" preload="auto"></audio>
-
         <div class="yt-controls-bar">
           <div style="display:flex;gap:6px;">
             <button class="mini-btn" onclick="ytControl('play')">▶️ Play YT</button>
@@ -1403,7 +1443,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex:1;max-width:190px;">
             <span style="font-size:0.75rem;color:var(--text-muted)">Vol YT:</span>
-            <input type="range" id="ytVolSlider" min="0" max="120" value="95" />
+            <input type="range" id="ytVolSlider" min="0" max="125" value="95" />
           </div>
         </div>
 
@@ -1422,10 +1462,10 @@
           <h2>🔌 Checklist Jalur Kabel Acara</h2>
         </div>
         <ul style="font-size:0.82rem;color:var(--text-muted);line-height:1.65;padding-left:18px;">
-          <li><strong style="color:var(--text-main)">Output Laptop/HP:</strong> Gunakan kabel langsung ke channel Line-In di Mixer (matikan Bluetooth).</li>
+          <li><strong style="color:var(--text-main)">Output Perangkat Utama:</strong> Gunakan kabel langsung ke channel Line-In di Mixer (matikan Bluetooth).</li>
           <li><strong style="color:var(--text-main)">Audio ke Zoom:</strong> Ambil dari jalur <b>AUX Send</b> mixer agar suara bersih tanpa feedback.</li>
-          <li><strong style="color:var(--text-main)">Suara dari Zoom:</strong> Masukkan ke channel terpisah di mixer agar volumenya bisa diatur mandiri.</li>
-          <li><strong style="color:var(--text-main)">Layar Penyanyi:</strong> Cukup scan QR Code dari HP penyanyi; lirik akan otomatis sinkron real-time.</li>
+          <li><strong style="color:var(--text-main)">Layar Penyanyi (<code>?layar</code>):</strong> Scan QR Layar Lirik dari HP penyanyi; hanya menampilkan video lirik secara sinkron.</li>
+          <li><strong style="color:var(--text-main)">Remote Kontrol HP (<code>?remote</code>):</strong> Scan QR Remote Kontrol dari HP kedua untuk mengatur EQ, BPM, Sound Deck, dan Antrean Playlist dari jarak jauh.</li>
         </ul>
       </div>
     </div>
@@ -1438,66 +1478,129 @@
 
   <script>
     /* =========================================================
-       0. DETEKSI MODE OPERATOR VS MODE HP PENYANYI (?layar=XXXX)
+       0. DETEKSI MODE: OPERATOR UTAMA / LAYAR PENYANYI / REMOTE HP / YT AUDIO DECK
     ========================================================= */
     const urlParams = new URLSearchParams(window.location.search);
     const singerRoomParam = urlParams.get('layar');
+    const remoteRoomParam = urlParams.get('remote');
+
     const isSingerMode = Boolean(singerRoomParam);
+    const isRemoteMode = !isSingerMode && Boolean(remoteRoomParam);
+    const isYtDeckSourceMode = !isSingerMode && !isRemoteMode && urlParams.get('ytdeck') === '1';
 
     let roomCode = singerRoomParam
       ? singerRoomParam.toUpperCase().trim()
+      : remoteRoomParam
+      ? remoteRoomParam.toUpperCase().trim()
       : localStorage.getItem('pocketdj_room_code') || String(Math.floor(1000 + Math.random() * 9000));
 
-    if (!isSingerMode) {
-      localStorage.setItem('pocketdj_room_code', roomCode);
-      document.getElementById('roomCodeDisplay').textContent = roomCode;
-    } else {
+    if (isSingerMode) {
       document.getElementById('singerModeScreen').classList.add('active');
       document.getElementById('singerRoomLabel').textContent = roomCode;
+    } else if (isYtDeckSourceMode) {
+      document.title = 'PocketDJ - YouTube Audio Source';
+      document.getElementById('ytDeckSourceScreen').classList.add('active');
+    } else if (isRemoteMode) {
+      document.title = `PocketDJ Remote (${roomCode})`;
+      document.getElementById('remoteModeBanner').classList.add('active');
+      document.getElementById('remoteRoomBannerCode').textContent = roomCode;
+      document.getElementById('ytFxBanner').style.display = 'none';
+      document.getElementById('multiShareBox').style.display = 'none';
+      document.getElementById('localPlaylistToolbar').style.display = 'none';
+      document.getElementById('audioText').textContent = 'Remote Mode (Audio di Host)';
+    } else {
+      localStorage.setItem('pocketdj_room_code', roomCode);
+      document.getElementById('roomCodeDisplay').textContent = roomCode;
     }
 
-    function getSingerShareUrl() {
+    function exitSpecialMode() {
+      window.location.href = window.location.origin + window.location.pathname;
+    }
+
+    let currentShareType = 'singer';
+    let currentShareUrl = '';
+
+    function openShareQr(type) {
+      currentShareType = type;
       const base = window.location.origin + window.location.pathname;
-      return `${base}?layar=${roomCode}`;
-    }
-
-    let qrGenerated = false;
-    function toggleQrDrawer() {
       const drawer = document.getElementById('qrDrawer');
-      drawer.classList.toggle('open');
-      if (drawer.classList.contains('open') && !qrGenerated) {
-        const shareUrl = getSingerShareUrl();
-        document.getElementById('singerLinkText').textContent = shareUrl;
-        if (typeof QRCode !== 'undefined') {
-          new QRCode(document.getElementById('qrCodeBox'), {
-            text: shareUrl,
-            width: 150,
-            height: 150,
-            colorDark: '#070b14',
-            colorLight: '#ffffff'
-          });
-        }
-        qrGenerated = true;
+      const qrBox = document.getElementById('qrCodeBox');
+      const badge = document.getElementById('qrShareBadge');
+      const linkText = document.getElementById('shareLinkText');
+      const desc = document.getElementById('qrShareDesc');
+
+      if (type === 'remote') {
+        currentShareUrl = `${base}?remote=${roomCode}`;
+        badge.style.color = '#c4b5fd';
+        badge.textContent = '📱 QR REMOTE KONTROL PENUH (SETTINGAN & PLAYLIST)';
+        desc.textContent = 'Scan pakai HP kedua / co-host. Bisa tambah lagu ke antrean, atur EQ, BPM, MC Talkover, dan Sound Deck dari jarak jauh.';
+      } else {
+        currentShareUrl = `${base}?layar=${roomCode}`;
+        badge.style.color = '#6ee7b7';
+        badge.textContent = '📺 QR KHUSUS LAYAR LIRIK PENYANYI';
+        desc.textContent = 'Scan pakai HP penyanyi. Hanya menampilkan video lirik karaoke secara sinkron (suara HP penyanyi otomatis di-mute).';
       }
+
+      linkText.textContent = currentShareUrl;
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrBox, {
+          text: currentShareUrl,
+          width: 156,
+          height: 156,
+          colorDark: '#070b14',
+          colorLight: '#ffffff'
+        });
+      }
+      drawer.classList.add('open');
     }
 
-    function copySingerLink() {
-      const shareUrl = getSingerShareUrl();
-      navigator.clipboard?.writeText(shareUrl).then(() => {
-        alert(`Link layar penyanyi berhasil disalin:\n${shareUrl}`);
+    function copyCurrentShareLink() {
+      if (!currentShareUrl) return;
+      navigator.clipboard?.writeText(currentShareUrl).then(() => {
+        alert(`Link berhasil disalin:\n${currentShareUrl}`);
       }).catch(() => {
-        prompt('Salin link layar penyanyi ini:', shareUrl);
+        prompt('Salin link ini:', currentShareUrl);
       });
     }
 
     /* =========================================================
-       1. REAL-TIME SYNC ENGINE (MQTT OVER WSS)
+       1. REAL-TIME SYNC ENGINE (MQTT OVER WSS: SINGER + REMOTE CONTROL)
     ========================================================= */
     let mqttClient = null;
-    const mqttTopic = `pocketdj/live/v1/${roomCode}/state`;
+    const mqttSingerTopic = `pocketdj/live/v1/${roomCode}/state`;
+    const mqttFullStateTopic = `pocketdj/live/v1/${roomCode}/fullstate`;
+    const mqttRemoteCmdTopic = `pocketdj/live/v1/${roomCode}/cmd`;
+
+    let remoteThrottleTimer = null;
+    let queuedRemotePayload = null;
+
+    function sendRemoteCommand(cmdObj, throttleMs = 0) {
+      if (!isRemoteMode || !mqttClient || !mqttClient.connected) return;
+
+      if (throttleMs > 0) {
+        queuedRemotePayload = cmdObj;
+        if (!remoteThrottleTimer) {
+          remoteThrottleTimer = setTimeout(() => {
+            if (queuedRemotePayload && mqttClient && mqttClient.connected) {
+              mqttClient.publish(mqttRemoteCmdTopic, JSON.stringify(queuedRemotePayload), { qos: 0 });
+            }
+            queuedRemotePayload = null;
+            remoteThrottleTimer = null;
+          }, throttleMs);
+        }
+        return;
+      }
+
+      mqttClient.publish(mqttRemoteCmdTopic, JSON.stringify(cmdObj), { qos: 0 });
+    }
+
+    function requestFullSyncFromHost() {
+      sendRemoteCommand({ action: 'REQUEST_SYNC' });
+    }
 
     function initRealtimeSync() {
-      if (typeof mqtt === 'undefined') return;
+      if (isYtDeckSourceMode || typeof mqtt === 'undefined') return;
 
       mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
         clientId: 'pdj_' + Math.random().toString(16).slice(2, 10),
@@ -1507,38 +1610,50 @@
       });
 
       mqttClient.on('connect', () => {
-        if (!isSingerMode) {
-          document.getElementById('syncBadge').classList.add('active');
-          document.getElementById('syncText').textContent = `Sync Layar: ONLINE (${roomCode})`;
-          broadcastYoutubeState();
-        } else {
+        if (isSingerMode) {
           document.getElementById('singerSyncDot').textContent = `● LIVE (${roomCode})`;
           document.getElementById('singerSyncDot').style.color = '#34d399';
-          mqttClient.subscribe(mqttTopic);
+          mqttClient.subscribe(mqttSingerTopic);
+        } else if (isRemoteMode) {
+          document.getElementById('syncBadge').classList.add('active');
+          document.getElementById('syncText').textContent = `Remote Sync: TERHUBUNG (${roomCode})`;
+          mqttClient.subscribe(mqttFullStateTopic);
+          requestFullSyncFromHost();
+        } else {
+          document.getElementById('syncBadge').classList.add('active');
+          document.getElementById('syncText').textContent = `Sync Layar & Remote: ONLINE (${roomCode})`;
+          mqttClient.subscribe(mqttRemoteCmdTopic);
+          broadcastYoutubeState();
+          broadcastFullHostState();
         }
       });
 
       mqttClient.on('offline', () => {
-        if (!isSingerMode) {
-          document.getElementById('syncBadge').classList.remove('active');
-          document.getElementById('syncText').textContent = 'Sync Layar: Reconnecting...';
-        } else {
+        if (isSingerMode) {
           document.getElementById('singerSyncDot').textContent = '● Reconnecting...';
           document.getElementById('singerSyncDot').style.color = '#fbbf24';
+        } else {
+          document.getElementById('syncBadge').classList.remove('active');
+          document.getElementById('syncText').textContent = 'Sync: Reconnecting...';
         }
       });
 
       mqttClient.on('message', (topic, payload) => {
-        if (!isSingerMode || topic !== mqttTopic) return;
         try {
-          const state = JSON.parse(payload.toString());
-          applyRemoteStateToSinger(state);
+          const data = JSON.parse(payload.toString());
+          if (isSingerMode && topic === mqttSingerTopic) {
+            applyRemoteStateToSinger(data);
+          } else if (isRemoteMode && topic === mqttFullStateTopic) {
+            applyHostSnapshotToRemote(data);
+          } else if (!isSingerMode && !isRemoteMode && topic === mqttRemoteCmdTopic) {
+            executeRemoteCommandOnHost(data);
+          }
         } catch (e) {}
       });
     }
 
     function broadcastYoutubeState(forcedPlaying = null) {
-      if (isSingerMode || !mqttClient || !mqttClient.connected || !currentYoutubeId) return;
+      if (isSingerMode || isRemoteMode || isYtDeckSourceMode || !mqttClient || !mqttClient.connected || !currentYoutubeId) return;
 
       let curTime = 0;
       let isPlaying = false;
@@ -1547,9 +1662,6 @@
         curTime = ytPlayer.getCurrentTime() || 0;
         const pState = ytPlayer.getPlayerState();
         isPlaying = forcedPlaying !== null ? forcedPlaying : pState === YT.PlayerState.PLAYING;
-      } else if (ytStreamActive && !ytStreamAudio.paused) {
-        curTime = ytStreamAudio.currentTime || 0;
-        isPlaying = forcedPlaying !== null ? forcedPlaying : true;
       } else {
         isPlaying = forcedPlaying !== null ? forcedPlaying : true;
       }
@@ -1563,20 +1675,253 @@
         sentAt: Date.now()
       });
 
-      mqttClient.publish(mqttTopic, msg, { qos: 0, retain: true });
+      mqttClient.publish(mqttSingerTopic, msg, { qos: 0, retain: true });
+    }
+
+    function broadcastFullHostState() {
+      if (isSingerMode || isRemoteMode || isYtDeckSourceMode || !mqttClient || !mqttClient.connected) return;
+
+      const safeQueue = queue.map((item) => ({
+        type: item.type,
+        title: item.title,
+        videoId: item.videoId || null
+      }));
+
+      const snapshot = {
+        deckMode,
+        isTalkoverActive,
+        autoMixEnabled,
+        limiterEnabled,
+        activePresetKey: currentPresetKey,
+        eqLow: parseFloat(document.getElementById('eqLow').value),
+        eqMid: parseFloat(document.getElementById('eqMid').value),
+        eqHigh: parseFloat(document.getElementById('eqHigh').value),
+        masterVol: parseFloat(document.getElementById('masterVol').value),
+        ytVol: parseInt(document.getElementById('ytVolSlider').value, 10),
+        sdMasterVol: parseFloat(document.getElementById('sdMasterVol').value),
+        crossfader: parseFloat(document.getElementById('crossfader').value),
+        tempoRate: currentTempoRate,
+        baseBpm,
+        ytVocalCutActive,
+        currentYoutubeId,
+        currentYoutubeTitle,
+        deckATitle: document.getElementById('titleA').textContent,
+        deckBTitle: document.getElementById('titleB').textContent,
+        deckAStatus: document.getElementById('statusA').textContent,
+        deckBStatus: document.getElementById('statusB').textContent,
+        queue: safeQueue,
+        currentQueueIndex,
+        activeLoops: Object.keys(activeLoopAudios).map(Number),
+        ts: Date.now()
+      };
+
+      mqttClient.publish(mqttFullStateTopic, JSON.stringify(snapshot), { qos: 0, retain: true });
     }
 
     function forceSyncNow() {
       broadcastYoutubeState();
+      broadcastFullHostState();
     }
 
     setInterval(() => {
-      if (!isSingerMode && currentYoutubeId && ytPlayer && ytApiReady) {
+      if (!isSingerMode && !isRemoteMode && !isYtDeckSourceMode && currentYoutubeId && ytPlayer && ytApiReady) {
         if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
           broadcastYoutubeState(true);
         }
       }
     }, 2500);
+
+    /* --- SINKRONISASI SNAPSHOT DARI HOST KE HP REMOTE (?remote=XXXX) --- */
+    function applyHostSnapshotToRemote(snap) {
+      if (!isRemoteMode || !snap) return;
+
+      if (snap.deckMode && snap.deckMode !== deckMode) {
+        setDeckMode(snap.deckMode, true, true);
+      }
+
+      isTalkoverActive = Boolean(snap.isTalkoverActive);
+      document.getElementById('btnTalkover').classList.toggle('active', isTalkoverActive);
+
+      autoMixEnabled = Boolean(snap.autoMixEnabled);
+      const autoBtn = document.getElementById('btnAutoMix');
+      autoBtn.classList.toggle('active', autoMixEnabled);
+      autoBtn.textContent = autoMixEnabled ? '🔁 AUTO-NEXT: ON' : '🔁 AUTO-NEXT: OFF';
+
+      limiterEnabled = Boolean(snap.limiterEnabled);
+      const limBtn = document.getElementById('limiterBtn');
+      limBtn.classList.toggle('off', !limiterEnabled);
+      limBtn.textContent = limiterEnabled ? '🎚️ Auto-Limiter: ON' : '🎚️ Auto-Limiter: OFF';
+
+      // EQ & Master Vol
+      document.getElementById('eqLow').value = snap.eqLow ?? 0;
+      document.getElementById('eqMid').value = snap.eqMid ?? 0;
+      document.getElementById('eqHigh').value = snap.eqHigh ?? 0;
+      document.getElementById('eqLowVal').textContent = `${snap.eqLow > 0 ? '+' : ''}${snap.eqLow} dB`;
+      document.getElementById('eqMidVal').textContent = `${snap.eqMid > 0 ? '+' : ''}${snap.eqMid} dB`;
+      document.getElementById('eqHighVal').textContent = `${snap.eqHigh > 0 ? '+' : ''}${snap.eqHigh} dB`;
+
+      if (snap.activePresetKey && EQ_PRESETS[snap.activePresetKey]) {
+        currentPresetKey = snap.activePresetKey;
+        document.getElementById('activePresetLabel').textContent = EQ_PRESETS[snap.activePresetKey].label;
+        document.querySelectorAll('.btn-preset').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.preset === snap.activePresetKey);
+        });
+      } else {
+        markCustomPreset();
+      }
+
+      if (typeof snap.masterVol === 'number') {
+        document.getElementById('masterVol').value = snap.masterVol;
+        document.getElementById('masterVolVal').textContent = `${Math.round(snap.masterVol * 100)}%`;
+      }
+
+      if (typeof snap.ytVol === 'number') {
+        document.getElementById('ytVolSlider').value = snap.ytVol;
+      }
+
+      if (typeof snap.sdMasterVol === 'number') {
+        document.getElementById('sdMasterVol').value = snap.sdMasterVol;
+        document.getElementById('sdMasterVolVal').textContent = `${Math.round(snap.sdMasterVol * 100)}%`;
+      }
+
+      if (typeof snap.crossfader === 'number') {
+        const cfSlider = document.getElementById('crossfader');
+        cfSlider.value = snap.crossfader;
+        const pctB = Math.round(snap.crossfader * 100);
+        const pctA = 100 - pctB;
+        document.getElementById('cfValText').textContent =
+          snap.crossfader === 0.5 ? 'CENTER (50 / 50)' : `A: ${pctA}% | B: ${pctB}%`;
+      }
+
+      if (typeof snap.baseBpm === 'number') baseBpm = snap.baseBpm;
+      if (typeof snap.tempoRate === 'number') {
+        currentTempoRate = snap.tempoRate;
+        document.getElementById('tempoSlider').value = snap.tempoRate.toFixed(2);
+        document.getElementById('bpmCurrentDisplay').textContent =
+          `${Math.round(baseBpm * snap.tempoRate)} BPM (${Math.round(snap.tempoRate * 100)}%)`;
+      }
+
+      ytVocalCutActive = Boolean(snap.ytVocalCutActive);
+      const ytVcBtn = document.getElementById('ytVocalCutBtn');
+      ytVcBtn.style.background = ytVocalCutActive ? 'linear-gradient(135deg,#06b6d4,#2563eb)' : '';
+      ytVcBtn.textContent = ytVocalCutActive ? '🎤 Vocal Cut YT: ON' : '🎤 Vocal Cut YT: OFF';
+
+      if (snap.deckATitle) document.getElementById('titleA').textContent = snap.deckATitle;
+      if (snap.deckBTitle) document.getElementById('titleB').textContent = snap.deckBTitle;
+      if (snap.deckAStatus) document.getElementById('statusA').textContent = snap.deckAStatus;
+      if (snap.deckBStatus) document.getElementById('statusB').textContent = snap.deckBStatus;
+
+      if (snap.currentYoutubeTitle) {
+        currentYoutubeId = snap.currentYoutubeId;
+        currentYoutubeTitle = snap.currentYoutubeTitle;
+        document.getElementById('ytNowPlaying').textContent = `▶ Host YT: ${snap.currentYoutubeTitle}`;
+      }
+
+      if (Array.isArray(snap.queue)) {
+        queue = snap.queue;
+        currentQueueIndex = typeof snap.currentQueueIndex === 'number' ? snap.currentQueueIndex : -1;
+        renderQueue();
+      }
+    }
+
+    /* --- EKSEKUSI PERINTAH DARI HP REMOTE DI PERANGKAT UTAMA (HOST) --- */
+    function executeRemoteCommandOnHost(cmd) {
+      if (!cmd || !cmd.action) return;
+
+      switch (cmd.action) {
+        case 'REQUEST_SYNC':
+          broadcastFullHostState();
+          broadcastYoutubeState();
+          break;
+        case 'SET_DECK_MODE':
+          setDeckMode(cmd.mode);
+          break;
+        case 'TOGGLE_TALKOVER':
+          toggleTalkover();
+          break;
+        case 'FADE_STOP':
+          fadeStopAll();
+          break;
+        case 'TOGGLE_AUTOMIX':
+          toggleAutoMix();
+          break;
+        case 'NEXT_QUEUE':
+          playNextFromQueue();
+          break;
+        case 'PLAY_DECK':
+          togglePlay(cmd.deck);
+          break;
+        case 'RESTART_DECK':
+          restartDeck(cmd.deck);
+          break;
+        case 'TOGGLE_VOCAL_CUT':
+          toggleVocalCut(cmd.deck);
+          break;
+        case 'SET_CROSSFADER':
+          updateCrossfader(cmd.val);
+          broadcastFullHostState();
+          break;
+        case 'GLIDE_CROSSFADER':
+          glideCrossfader(cmd.val);
+          break;
+        case 'SET_TEMPO':
+          setTempoRate(cmd.rate);
+          break;
+        case 'ADJUST_BPM':
+          adjustTempoByBpm(cmd.delta);
+          break;
+        case 'RESET_BPM':
+          resetTempoBpm();
+          break;
+        case 'APPLY_PRESET':
+          applyEqPreset(cmd.preset);
+          break;
+        case 'SET_EQ':
+          setManualEqBand(cmd.band, cmd.val);
+          break;
+        case 'SET_MASTER_VOL':
+          setManualMasterVol(cmd.val);
+          break;
+        case 'TOGGLE_LIMITER':
+          toggleLimiter();
+          break;
+        case 'TRIGGER_PAD':
+          triggerSoundPad(cmd.padId);
+          break;
+        case 'STOP_ALL_PADS':
+          stopAllSoundPads();
+          break;
+        case 'PLAY_YT':
+          playYoutubeVideo(cmd.videoId, cmd.title);
+          break;
+        case 'YT_CONTROL':
+          ytControl(cmd.ytAction);
+          break;
+        case 'SET_YT_VOL':
+          setManualYtVol(cmd.val);
+          break;
+        case 'TOGGLE_YT_VOCAL_CUT':
+          toggleYoutubeVocalCut();
+          break;
+        case 'ADD_YT_QUEUE':
+          addYoutubeToQueue(cmd.videoId, cmd.title);
+          break;
+        case 'PLAY_QUEUE_ITEM':
+          if (typeof cmd.idx === 'number' && queue[cmd.idx]) {
+            playFromQueue(cmd.idx, cmd.target || 'A');
+          }
+          break;
+        case 'MOVE_QUEUE':
+          moveQueue(cmd.idx, cmd.dir);
+          break;
+        case 'REMOVE_QUEUE':
+          removeQueue(cmd.idx);
+          break;
+        case 'CLEAR_QUEUE':
+          clearQueue();
+          break;
+      }
+    }
 
     /* =========================================================
        2. SCREEN WAKE LOCK
@@ -1586,12 +1931,12 @@
       try {
         if ('wakeLock' in navigator) {
           wakeLock = await navigator.wakeLock.request('screen');
-          if (!isSingerMode) {
+          if (!isSingerMode && !isYtDeckSourceMode) {
             document.getElementById('wakeBadge').classList.add('active');
             document.getElementById('wakeText').textContent = 'Screen Wake: AKTIF';
           }
           wakeLock.addEventListener('release', () => {
-            if (!isSingerMode) {
+            if (!isSingerMode && !isYtDeckSourceMode) {
               document.getElementById('wakeBadge').classList.remove('active');
               document.getElementById('wakeText').textContent = 'Screen Wake: Terlepas';
             }
@@ -1605,19 +1950,21 @@
     });
 
     /* =========================================================
-       3. WEB AUDIO API ENGINE + YOUTUBE FX BRIDGE + AUTO PRESETS
+       3. WEB AUDIO API ENGINE + YOUTUBE TAB AUDIO FX BRIDGE
     ========================================================= */
     let audioCtx = null;
     let isAudioInit = false;
     let limiterEnabled = true;
+    let currentPresetKey = 'flat';
+    let ytVocalCutActive = false;
 
     const audioA = document.getElementById('audioA');
     const audioB = document.getElementById('audioB');
-    const ytStreamAudio = document.getElementById('ytStreamAudio');
 
     let nodes = {
       gainA: null,
       gainB: null,
+      ytInputBus: null,
       gainYt: null,
       vocalCutA: null,
       vocalCutB: null,
@@ -1647,10 +1994,7 @@
       const preset = EQ_PRESETS[presetKey];
       if (!preset) return;
 
-      if (!skipInit && !isSingerMode) {
-        initAudioEngine();
-      }
-
+      currentPresetKey = presetKey;
       document.getElementById('eqLow').value = preset.low;
       document.getElementById('eqMid').value = preset.mid;
       document.getElementById('eqHigh').value = preset.high;
@@ -1664,6 +2008,15 @@
         btn.classList.toggle('active', btn.dataset.preset === presetKey);
       });
 
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'APPLY_PRESET', preset: presetKey });
+        return;
+      }
+
+      if (!skipInit && !isSingerMode && !isYtDeckSourceMode) {
+        initAudioEngine();
+      }
+
       if (isAudioInit && audioCtx) {
         const now = audioCtx.currentTime;
         nodes.eqLow.gain.setTargetAtTime(preset.low, now, 0.08);
@@ -1672,14 +2025,20 @@
       }
 
       localStorage.setItem('pocketdj_eq_preset', presetKey);
+      broadcastFullHostState();
     }
 
     function markCustomPreset() {
+      currentPresetKey = null;
       document.getElementById('activePresetLabel').textContent = 'Custom Manual';
       document.querySelectorAll('.btn-preset').forEach((btn) => btn.classList.remove('active'));
     }
 
     function toggleLimiter() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'TOGGLE_LIMITER' });
+        return;
+      }
       initAudioEngine();
       limiterEnabled = !limiterEnabled;
       const btn = document.getElementById('limiterBtn');
@@ -1691,6 +2050,7 @@
         nodes.compressor.threshold.setTargetAtTime(limiterEnabled ? -10 : 0, now, 0.05);
         nodes.compressor.ratio.setTargetAtTime(limiterEnabled ? 6 : 1, now, 0.05);
       }
+      broadcastFullHostState();
     }
 
     function createVocalRemoverChain(ctx, sourceNode, destinationNode) {
@@ -1741,7 +2101,7 @@
     }
 
     function initAudioEngine() {
-      if (isSingerMode || isAudioInit) {
+      if (isSingerMode || isRemoteMode || isYtDeckSourceMode || isAudioInit) {
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         return;
       }
@@ -1751,7 +2111,8 @@
 
       const srcA = audioCtx.createMediaElementSource(audioA);
       const srcB = audioCtx.createMediaElementSource(audioB);
-      const srcYt = audioCtx.createMediaElementSource(ytStreamAudio);
+      nodes.ytInputBus = audioCtx.createGain();
+      nodes.ytInputBus.gain.value = 1.0;
 
       nodes.gainA = audioCtx.createGain();
       nodes.gainB = audioCtx.createGain();
@@ -1760,7 +2121,7 @@
 
       nodes.vocalCutA = createVocalRemoverChain(audioCtx, srcA, nodes.gainA);
       nodes.vocalCutB = createVocalRemoverChain(audioCtx, srcB, nodes.gainB);
-      nodes.vocalCutYt = createVocalRemoverChain(audioCtx, srcYt, nodes.gainYt);
+      nodes.vocalCutYt = createVocalRemoverChain(audioCtx, nodes.ytInputBus, nodes.gainYt);
 
       nodes.eqLow = audioCtx.createBiquadFilter();
       nodes.eqLow.type = 'lowshelf';
@@ -1797,7 +2158,6 @@
       nodes.analyser = audioCtx.createAnalyser();
       nodes.analyser.fftSize = 128;
 
-      // Deck A, Deck B, dan YouTube Stream semua masuk ke Master EQ & FX
       nodes.gainA.connect(nodes.eqLow);
       nodes.gainB.connect(nodes.eqLow);
       nodes.gainYt.connect(nodes.eqLow);
@@ -1807,7 +2167,6 @@
       nodes.eqHigh.connect(nodes.duckGain);
       nodes.duckGain.connect(nodes.compressor);
 
-      // Sound Deck masuk langsung ke Compressor -> MasterGain
       nodes.sdGain.connect(nodes.compressor);
 
       nodes.compressor.connect(nodes.masterGain);
@@ -1823,13 +2182,13 @@
       }
 
       document.getElementById('audioBadge').classList.add('active');
-      document.getElementById('audioText').textContent = 'Audio Engine: AKTIF (WebAudio + YT FX)';
+      document.getElementById('audioText').textContent = 'Audio Engine: AKTIF';
       requestWakeLock();
       drawVisualizer();
     }
 
     document.body.addEventListener('click', () => {
-      if (!isSingerMode && !isAudioInit) initAudioEngine();
+      if (!isSingerMode && !isRemoteMode && !isYtDeckSourceMode && !isAudioInit) initAudioEngine();
       if (!wakeLock) requestWakeLock();
     }, { once: true });
 
@@ -1861,25 +2220,37 @@
         display.textContent = `${effectiveBpm} BPM (${pct}%)`;
       }
 
-      // 1. Terapkan ke Deck A & Deck B
-      [audioA, audioB, ytStreamAudio].forEach((el) => {
+      if (isRemoteMode) {
+        if (!skipBroadcast) {
+          sendRemoteCommand({ action: 'SET_TEMPO', rate: clamped }, 80);
+        }
+        return;
+      }
+
+      [audioA, audioB].forEach((el) => {
         applyPitchPreservation(el);
         el.playbackRate = clamped;
       });
 
-      // 2. Terapkan ke YouTube IFrame Player
       if (ytPlayer && ytApiReady && typeof ytPlayer.setPlaybackRate === 'function') {
         try {
           ytPlayer.setPlaybackRate(clamped);
         } catch (e) {}
       }
 
+      sendToYtDeckTab({ type: 'SET_RATE', rate: clamped });
+
       if (!skipBroadcast) {
         broadcastYoutubeState();
+        broadcastFullHostState();
       }
     }
 
     function adjustTempoByBpm(deltaBpm) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'ADJUST_BPM', delta: deltaBpm });
+        return;
+      }
       initAudioEngine();
       const targetBpm = Math.max(60, Math.min(200, Math.round(baseBpm * currentTempoRate) + deltaBpm));
       const newRate = targetBpm / baseBpm;
@@ -1887,6 +2258,10 @@
     }
 
     function resetTempoBpm() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'RESET_BPM' });
+        return;
+      }
       initAudioEngine();
       setTempoRate(1.0);
     }
@@ -1914,7 +2289,7 @@
     }
 
     document.getElementById('tempoSlider').addEventListener('input', (e) => {
-      initAudioEngine();
+      if (!isRemoteMode) initAudioEngine();
       setTempoRate(parseFloat(e.target.value));
     });
 
@@ -1951,7 +2326,7 @@
             ...def,
             title: saved[i].title || def.title,
             mode: saved[i].mode || def.mode,
-            audioUrl: saved[i].audioUrl || null
+            audioUrl: isRemoteMode ? null : (saved[i].audioUrl || null)
           }));
         } else {
           soundPads = JSON.parse(JSON.stringify(DEFAULT_SOUND_PADS));
@@ -1963,6 +2338,7 @@
     }
 
     function saveSoundPadsConfig() {
+      if (isRemoteMode) return;
       try {
         const serializable = soundPads.map((p) => ({
           title: p.title,
@@ -1983,7 +2359,7 @@
       grid.innerHTML = soundPads
         .map((pad) => {
           const isLooping = Boolean(activeLoopAudios[pad.id]);
-          const sourceBadge = pad.audioUrl ? 'MP3' : 'SYNTH';
+          const sourceBadge = isRemoteMode ? 'REMOTE' : pad.audioUrl ? 'MP3' : 'SYNTH';
           return `
             <div
               id="sdPad_${pad.id}"
@@ -1993,11 +2369,15 @@
             >
               <div class="sd-pad-top">
                 <span class="sd-hotkey">[${pad.key}]</span>
-                <div class="sd-pad-actions" onclick="event.stopPropagation()">
-                  <button class="sd-icon-btn" title="Ubah Mode One-Shot / Loop" onclick="togglePadMode(${pad.id})">🔁</button>
-                  <button class="sd-icon-btn" title="Isi File MP3/WAV ke Pad Ini" onclick="promptPadAudioUpload(${pad.id})">📂</button>
-                  <button class="sd-icon-btn" title="Ganti Nama Pad" onclick="renameSoundPad(${pad.id})">✏️</button>
-                </div>
+                ${
+                  isRemoteMode
+                    ? ''
+                    : `<div class="sd-pad-actions" onclick="event.stopPropagation()">
+                        <button class="sd-icon-btn" title="Ubah Mode One-Shot / Loop" onclick="togglePadMode(${pad.id})">🔁</button>
+                        <button class="sd-icon-btn" title="Isi File MP3/WAV ke Pad Ini" onclick="promptPadAudioUpload(${pad.id})">📂</button>
+                        <button class="sd-icon-btn" title="Ganti Nama Pad" onclick="renameSoundPad(${pad.id})">✏️</button>
+                      </div>`
+                }
               </div>
               <div class="sd-pad-main">
                 <div class="sd-pad-icon">${pad.icon}</div>
@@ -2027,7 +2407,7 @@
       if (!sdAutoDuckEnabled || isTalkoverActive || !isAudioInit) return;
 
       nodes.duckGain.gain.setTargetAtTime(0.28, audioCtx.currentTime, 0.06);
-      if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+      if (!ytTabFxConnected && ytPlayer && typeof ytPlayer.setVolume === 'function') {
         ytPlayer.setVolume(25);
       }
 
@@ -2035,7 +2415,7 @@
       sdDuckRestoreTimer = setTimeout(() => {
         if (!isTalkoverActive && isAudioInit) {
           nodes.duckGain.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.18);
-          if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+          if (!ytTabFxConnected && ytPlayer && typeof ytPlayer.setVolume === 'function') {
             ytPlayer.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
           }
         }
@@ -2043,10 +2423,6 @@
     }
 
     function triggerSoundPad(padId) {
-      initAudioEngine();
-      const pad = soundPads[padId];
-      if (!pad) return;
-
       const padEl = document.getElementById(`sdPad_${padId}`);
       if (padEl) {
         padEl.classList.remove('firing');
@@ -2055,9 +2431,19 @@
         setTimeout(() => padEl.classList.remove('firing'), 220);
       }
 
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'TRIGGER_PAD', padId });
+        return;
+      }
+
+      initAudioEngine();
+      const pad = soundPads[padId];
+      if (!pad) return;
+
       if (activeLoopAudios[padId]) {
         stopSingleLoopPad(padId);
         renderSoundDeckGrid();
+        broadcastFullHostState();
         return;
       }
 
@@ -2069,6 +2455,7 @@
           audio.play().catch(() => {});
           activeLoopAudios[padId] = { audio, timer: null };
           renderSoundDeckGrid();
+          broadcastFullHostState();
         } else {
           audio.play().catch(() => {});
           activeOneShotAudios.push(audio);
@@ -2086,6 +2473,7 @@
         const timer = setInterval(() => playSynthSfx(pad.synth), intervalMs);
         activeLoopAudios[padId] = { audio: null, timer };
         renderSoundDeckGrid();
+        broadcastFullHostState();
       } else {
         playSynthSfx(pad.synth);
         triggerTempMusicDuck(1400);
@@ -2106,6 +2494,10 @@
     }
 
     function stopAllSoundPads() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'STOP_ALL_PADS' });
+        return;
+      }
       Object.keys(activeLoopAudios).forEach((id) => stopSingleLoopPad(id));
       activeOneShotAudios.forEach((a) => {
         a.pause();
@@ -2113,6 +2505,7 @@
       });
       activeOneShotAudios = [];
       renderSoundDeckGrid();
+      broadcastFullHostState();
     }
 
     function togglePadMode(padId) {
@@ -2331,7 +2724,7 @@
     let isTalkoverActive = false;
     let autoCrossfading = false;
 
-    function setDeckMode(mode, skipSave = false) {
+    function setDeckMode(mode, skipSave = false, fromRemoteSync = false) {
       deckMode = ['1', '2', 'sound'].includes(mode) ? mode : '2';
 
       document.getElementById('btnMode1Deck').classList.toggle('active', deckMode === '1');
@@ -2359,10 +2752,12 @@
         quickJingleRow.style.display = '';
         deckALabel.textContent = 'DECK UTAMA (MODE 1 DECK)';
 
-        audioB.pause();
-        if (isAudioInit && audioCtx) {
-          nodes.gainA.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.03);
-          nodes.gainB.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+        if (!isRemoteMode) {
+          audioB.pause();
+          if (isAudioInit && audioCtx) {
+            nodes.gainA.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.03);
+            nodes.gainB.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+          }
         }
       } else {
         soundDeckContainer.classList.remove('active');
@@ -2373,13 +2768,22 @@
         quickJingleRow.style.display = '';
         deckALabel.textContent = 'DECK A (BIRU)';
 
-        updateCrossfader(parseFloat(document.getElementById('crossfader').value));
+        if (!isRemoteMode) {
+          updateCrossfader(parseFloat(document.getElementById('crossfader').value));
+        }
       }
 
-      if (!skipSave) {
+      if (isRemoteMode && !fromRemoteSync) {
+        sendRemoteCommand({ action: 'SET_DECK_MODE', mode: deckMode });
+        renderQueue();
+        return;
+      }
+
+      if (!skipSave && !isRemoteMode) {
         localStorage.setItem('pocketdj_deck_mode', deckMode);
       }
       renderQueue();
+      broadcastFullHostState();
     }
 
     function formatTime(sec) {
@@ -2396,6 +2800,11 @@
       const pctA = 100 - pctB;
       document.getElementById('cfValText').textContent =
         val === 0.5 ? 'CENTER (50 / 50)' : `A: ${pctA}% | B: ${pctB}%`;
+
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'SET_CROSSFADER', val }, 80);
+        return;
+      }
 
       if (isAudioInit) {
         if (deckMode === '1') {
@@ -2415,6 +2824,10 @@
     });
 
     function glideCrossfader(targetVal, durationMs = 2200) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'GLIDE_CROSSFADER', val: targetVal });
+        return;
+      }
       if (deckMode !== '2') return;
       initAudioEngine();
       const startVal = parseFloat(document.getElementById('crossfader').value);
@@ -2430,6 +2843,7 @@
           requestAnimationFrame(step);
         } else {
           autoCrossfading = false;
+          broadcastFullHostState();
         }
       }
       requestAnimationFrame(step);
@@ -2456,9 +2870,14 @@
         audio.play().catch(e => console.warn('Play prevented:', e));
       }
       renderQueue();
+      broadcastFullHostState();
     }
 
     function togglePlay(deck) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'PLAY_DECK', deck });
+        return;
+      }
       initAudioEngine();
       const targetDeck = deckMode === '1' ? 'A' : deck;
       const audio = targetDeck === 'A' ? audioA : audioB;
@@ -2480,12 +2899,20 @@
     }
 
     function restartDeck(deck) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'RESTART_DECK', deck });
+        return;
+      }
       const targetDeck = deckMode === '1' ? 'A' : deck;
       const audio = targetDeck === 'A' ? audioA : audioB;
       audio.currentTime = 0;
     }
 
     function toggleVocalCut(deck) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'TOGGLE_VOCAL_CUT', deck });
+        return;
+      }
       initAudioEngine();
       const targetDeck = deckMode === '1' ? 'A' : deck;
       const chain = targetDeck === 'A' ? nodes.vocalCutA : nodes.vocalCutB;
@@ -2506,10 +2933,12 @@
       audio.addEventListener('play', () => {
         status.textContent = 'PLAYING';
         status.style.color = '#34d399';
+        broadcastFullHostState();
       });
       audio.addEventListener('pause', () => {
         status.textContent = 'PAUSED';
         status.style.color = '#fbbf24';
+        broadcastFullHostState();
       });
       audio.addEventListener('loadedmetadata', () => {
         durTime.textContent = formatTime(audio.duration);
@@ -2544,6 +2973,8 @@
         status.textContent = 'ENDED';
         if (autoMixEnabled && currentQueueIndex + 1 < queue.length) {
           playNextFromQueue();
+        } else {
+          broadcastFullHostState();
         }
       });
 
@@ -2555,13 +2986,22 @@
     });
 
     function toggleAutoMix() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'TOGGLE_AUTOMIX' });
+        return;
+      }
       autoMixEnabled = !autoMixEnabled;
       const btn = document.getElementById('btnAutoMix');
       btn.classList.toggle('active', autoMixEnabled);
       btn.textContent = autoMixEnabled ? '🔁 AUTO-NEXT: ON' : '🔁 AUTO-NEXT: OFF';
+      broadcastFullHostState();
     }
 
     function playNextFromQueue() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'NEXT_QUEUE' });
+        return;
+      }
       if (queue.length === 0) return;
       currentQueueIndex = (currentQueueIndex + 1) % queue.length;
       const item = queue[currentQueueIndex];
@@ -2579,12 +3019,17 @@
         glideCrossfader(targetDeck === 'B' ? 1 : 0, 2000);
       }
       renderQueue();
+      broadcastFullHostState();
     }
 
     /* =========================================================
        7. MC TALKOVER & FADE STOP
     ========================================================= */
     function toggleTalkover() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'TOGGLE_TALKOVER' });
+        return;
+      }
       initAudioEngine();
       isTalkoverActive = !isTalkoverActive;
       const btn = document.getElementById('btnTalkover');
@@ -2592,13 +3037,18 @@
 
       nodes.duckGain.gain.setTargetAtTime(isTalkoverActive ? 0.18 : 1.0, audioCtx.currentTime, 0.12);
 
-      if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+      if (!ytTabFxConnected && ytPlayer && typeof ytPlayer.setVolume === 'function') {
         const normalYtVol = Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10));
         ytPlayer.setVolume(isTalkoverActive ? 20 : normalYtVol);
       }
+      broadcastFullHostState();
     }
 
     function fadeStopAll() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'FADE_STOP' });
+        return;
+      }
       initAudioEngine();
       const startVol = nodes.duckGain.gain.value;
       const startYtVol = ytPlayer && typeof ytPlayer.getVolume === 'function' ? ytPlayer.getVolume() : 85;
@@ -2609,7 +3059,7 @@
         const t = Math.min((now - startTime) / duration, 1);
         const factor = 1 - t;
         nodes.duckGain.gain.setValueAtTime(startVol * factor, audioCtx.currentTime);
-        if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        if (!ytTabFxConnected && ytPlayer && typeof ytPlayer.setVolume === 'function') {
           ytPlayer.setVolume(Math.round(startYtVol * factor));
         }
 
@@ -2621,9 +3071,10 @@
           ytControl('pause');
 
           nodes.duckGain.gain.setValueAtTime(isTalkoverActive ? 0.18 : 1.0, audioCtx.currentTime);
-          if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+          if (!ytTabFxConnected && ytPlayer && typeof ytPlayer.setVolume === 'function') {
             ytPlayer.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
           }
+          broadcastFullHostState();
         }
       }
       requestAnimationFrame(step);
@@ -2632,35 +3083,80 @@
     /* =========================================================
        8. MASTER EQ SLIDERS & VISUALIZER
     ========================================================= */
+    function setManualEqBand(band, v) {
+      if (band === 'low') {
+        document.getElementById('eqLow').value = v;
+        document.getElementById('eqLowVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
+        if (isAudioInit && nodes.eqLow) nodes.eqLow.gain.value = v;
+      } else if (band === 'mid') {
+        document.getElementById('eqMid').value = v;
+        document.getElementById('eqMidVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
+        if (isAudioInit && nodes.eqMid) nodes.eqMid.gain.value = v;
+      } else if (band === 'high') {
+        document.getElementById('eqHigh').value = v;
+        document.getElementById('eqHighVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
+        if (isAudioInit && nodes.eqHigh) nodes.eqHigh.gain.value = v;
+      }
+      markCustomPreset();
+      broadcastFullHostState();
+    }
+
+    function setManualMasterVol(v) {
+      document.getElementById('masterVol').value = v;
+      document.getElementById('masterVolVal').textContent = `${Math.round(v * 100)}%`;
+      if (isAudioInit && nodes.masterGain) nodes.masterGain.gain.value = v;
+      broadcastFullHostState();
+    }
+
     document.getElementById('eqLow').addEventListener('input', (e) => {
-      initAudioEngine();
       const v = parseFloat(e.target.value);
-      nodes.eqLow.gain.value = v;
       document.getElementById('eqLowVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
       markCustomPreset();
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'SET_EQ', band: 'low', val: v }, 80);
+        return;
+      }
+      initAudioEngine();
+      nodes.eqLow.gain.value = v;
+      broadcastFullHostState();
     });
 
     document.getElementById('eqMid').addEventListener('input', (e) => {
-      initAudioEngine();
       const v = parseFloat(e.target.value);
-      nodes.eqMid.gain.value = v;
       document.getElementById('eqMidVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
       markCustomPreset();
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'SET_EQ', band: 'mid', val: v }, 80);
+        return;
+      }
+      initAudioEngine();
+      nodes.eqMid.gain.value = v;
+      broadcastFullHostState();
     });
 
     document.getElementById('eqHigh').addEventListener('input', (e) => {
-      initAudioEngine();
       const v = parseFloat(e.target.value);
-      nodes.eqHigh.gain.value = v;
       document.getElementById('eqHighVal').textContent = `${v > 0 ? '+' : ''}${v} dB`;
       markCustomPreset();
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'SET_EQ', band: 'high', val: v }, 80);
+        return;
+      }
+      initAudioEngine();
+      nodes.eqHigh.gain.value = v;
+      broadcastFullHostState();
     });
 
     document.getElementById('masterVol').addEventListener('input', (e) => {
-      initAudioEngine();
       const v = parseFloat(e.target.value);
-      nodes.masterGain.gain.value = v;
       document.getElementById('masterVolVal').textContent = `${Math.round(v * 100)}%`;
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'SET_MASTER_VOL', val: v }, 80);
+        return;
+      }
+      initAudioEngine();
+      nodes.masterGain.gain.value = v;
+      broadcastFullHostState();
     });
 
     function drawVisualizer() {
@@ -2699,11 +3195,16 @@
         });
       });
       renderQueue();
+      broadcastFullHostState();
       e.target.value = '';
     });
 
     function addYoutubeToQueue(videoId, title) {
       const cleanId = extractYoutubeId(videoId) || videoId;
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'ADD_YT_QUEUE', videoId: cleanId, title });
+        return;
+      }
       queue.push({
         type: 'youtube',
         videoId: cleanId,
@@ -2711,6 +3212,7 @@
       });
       saveYoutubeQueueToStorage();
       renderQueue();
+      broadcastFullHostState();
     }
 
     function renderQueue() {
@@ -2753,6 +3255,10 @@
     }
 
     function playFromQueue(idx, target) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'PLAY_QUEUE_ITEM', idx, target });
+        return;
+      }
       currentQueueIndex = idx;
       const item = queue[idx];
       if (target === 'YT') {
@@ -2766,28 +3272,44 @@
         glideCrossfader(target === 'B' ? 1 : 0, 1200);
       }
       renderQueue();
+      broadcastFullHostState();
     }
 
     function moveQueue(idx, dir) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'MOVE_QUEUE', idx, dir });
+        return;
+      }
       const newIdx = idx + dir;
       if (newIdx < 0 || newIdx >= queue.length) return;
       [queue[idx], queue[newIdx]] = [queue[newIdx], queue[idx]];
       saveYoutubeQueueToStorage();
       renderQueue();
+      broadcastFullHostState();
     }
 
     function removeQueue(idx) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'REMOVE_QUEUE', idx });
+        return;
+      }
       queue.splice(idx, 1);
       if (currentQueueIndex >= queue.length) currentQueueIndex = queue.length - 1;
       saveYoutubeQueueToStorage();
       renderQueue();
+      broadcastFullHostState();
     }
 
     function clearQueue() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'CLEAR_QUEUE' });
+        return;
+      }
       queue = [];
       currentQueueIndex = -1;
       saveYoutubeQueueToStorage();
       renderQueue();
+      broadcastFullHostState();
     }
 
     function saveYoutubeQueueToStorage() {
@@ -2825,6 +3347,7 @@
             queue = [...queue, ...imported];
             saveYoutubeQueueToStorage();
             renderQueue();
+            broadcastFullHostState();
           }
         } catch (err) {
           alert('Format file JSON tidak valid.');
@@ -2834,7 +3357,7 @@
     });
 
     /* =========================================================
-       10. YOUTUBE PLAYER + WEBAUDIO FX BRIDGE + SINGER SYNC
+       10. YOUTUBE PLAYER + TAB AUDIO CAPTURE FX BRIDGE (?ytdeck=1)
     ========================================================= */
     let ytPlayer = null;
     let ytApiReady = false;
@@ -2842,153 +3365,161 @@
     let currentYoutubeId = null;
     let currentYoutubeTitle = '';
 
-    let ytFxBridgePreferred = true;
-    let ytStreamActive = false;
+    let ytDeckWindow = null;
+    let ytTabMediaStream = null;
+    let ytTabSourceNode = null;
+    let ytTabFxConnected = false;
+
+    let ytDeckSourcePlayer = null;
+    let ytDeckSourceReady = false;
+    let pendingSourceDeckCmd = null;
 
     let singerYtPlayer = null;
     let singerPlayerReady = false;
     let singerMuted = true;
     let latestRemoteState = null;
 
+    const ytBridgeChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('pocketdj_yt_audio_bridge')
+      : null;
+
+    function sendToYtDeckTab(payload) {
+      if (isSingerMode || isRemoteMode || isYtDeckSourceMode) return;
+      if (ytBridgeChannel) {
+        ytBridgeChannel.postMessage(payload);
+      }
+      try {
+        localStorage.setItem('pocketdj_yt_cmd', JSON.stringify({ ...payload, ts: Date.now() }));
+      } catch (e) {}
+    }
+
+    function updateYtFxStatusBadge(modeText, isDisconnected = true) {
+      const badge = document.getElementById('ytFxStatusBadge');
+      const banner = document.getElementById('ytFxBanner');
+      const bannerTitle = document.getElementById('ytFxBannerTitle');
+      const bannerSub = document.getElementById('ytFxBannerSub');
+      const btn = document.getElementById('btnConnectYtFx');
+
+      if (badge) {
+        badge.textContent = modeText;
+        badge.classList.toggle('active', !isDisconnected);
+      }
+      if (banner && bannerTitle && bannerSub && btn) {
+        banner.classList.toggle('connected', !isDisconnected);
+        if (!isDisconnected) {
+          bannerTitle.style.color = '#6ee7b7';
+          bannerTitle.textContent = '✅ FX & EQ YouTube AKTIF (WebAudio Mixer)';
+          bannerSub.textContent = 'Bass Boost, Low/Mid/High EQ, Vocal Cut YT, dan MC Talkover sedang memproses suara YouTube.';
+          btn.textContent = '🔄 Ganti Tab Sumber';
+        } else {
+          bannerTitle.style.color = '#fcd34d';
+          bannerTitle.textContent = '⚡ FX & EQ YouTube Belum Terhubung';
+          bannerSub.textContent = 'Klik tombol di samping lalu pilih tab sumber audio dengan "Bagikan juga audio tab" aktif.';
+          btn.textContent = '🎛️ Hubungkan FX YouTube';
+        }
+      }
+    }
+
+    async function connectYoutubeTabAudioFx() {
+      if (isRemoteMode) return;
+      initAudioEngine();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        alert('Browser ini belum mendukung Tab Audio Capture. Gunakan Google Chrome atau Microsoft Edge di laptop/PC.');
+        return;
+      }
+
+      const ytDeckUrl = `${window.location.origin}${window.location.pathname}?ytdeck=1`;
+      if (!ytDeckWindow || ytDeckWindow.closed) {
+        ytDeckWindow = window.open(ytDeckUrl, 'PocketDJ_YT_AudioDeck', 'width=900,height=560');
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          },
+          selfBrowserSurface: 'exclude'
+        });
+
+        stream.getVideoTracks().forEach((track) => track.stop());
+
+        const audioTracks = stream.getAudioTracks();
+        if (!audioTracks || audioTracks.length === 0) {
+          alert('Sakelar "Bagikan juga audio tab" belum diaktifkan. Klik ulang tombol Hubungkan FX YouTube dan nyalakan sakelar audio tab di kiri bawah dialog.');
+          return;
+        }
+
+        if (ytTabMediaStream) {
+          ytTabMediaStream.getTracks().forEach((t) => t.stop());
+        }
+        if (ytTabSourceNode) {
+          try { ytTabSourceNode.disconnect(); } catch (e) {}
+        }
+
+        ytTabMediaStream = stream;
+        ytTabSourceNode = audioCtx.createMediaStreamSource(stream);
+        ytTabSourceNode.connect(nodes.ytInputBus);
+        ytTabFxConnected = true;
+
+        if (ytPlayer && ytApiReady && typeof ytPlayer.mute === 'function') {
+          ytPlayer.mute();
+        }
+
+        updateYtFxStatusBadge('🎛️ FX YT: WebAudio EQ AKTIF', false);
+
+        if (currentYoutubeId) {
+          const curTime = ytPlayer && ytApiReady && typeof ytPlayer.getCurrentTime === 'function'
+            ? ytPlayer.getCurrentTime() || 0
+            : 0;
+          sendToYtDeckTab({
+            type: 'LOAD_VIDEO',
+            videoId: currentYoutubeId,
+            title: currentYoutubeTitle,
+            time: curTime,
+            rate: currentTempoRate,
+            autoplay: true
+          });
+        }
+
+        audioTracks[0].addEventListener('ended', () => {
+          ytTabFxConnected = false;
+          updateYtFxStatusBadge('⚡ FX YT: Direct', true);
+          if (ytPlayer && ytApiReady && typeof ytPlayer.unMute === 'function') {
+            ytPlayer.unMute();
+          }
+        });
+      } catch (err) {
+        console.warn('Pemilihan tab audio dibatalkan:', err);
+      }
+    }
+
+    function toggleYoutubeVocalCut() {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'TOGGLE_YT_VOCAL_CUT' });
+        return;
+      }
+      initAudioEngine();
+      if (!ytTabFxConnected) {
+        alert('Hubungkan FX YouTube terlebih dahulu (klik tombol "🎛️ Hubungkan FX YouTube") agar fitur Vocal Cut YT bisa memproses suara YouTube.');
+        return;
+      }
+      ytVocalCutActive = nodes.vocalCutYt.toggle();
+      const btn = document.getElementById('ytVocalCutBtn');
+      btn.style.background = ytVocalCutActive ? 'linear-gradient(135deg,#06b6d4,#2563eb)' : '';
+      btn.textContent = ytVocalCutActive ? '🎤 Vocal Cut YT: ON' : '🎤 Vocal Cut YT: OFF';
+      if (ytVocalCutActive) applyEqPreset('karaoke');
+      broadcastFullHostState();
+    }
+
     const PIPED_INSTANCES = [
       'https://pipedapi.kavin.rocks',
       'https://pipedapi.adminforge.de',
       'https://api.piped.private.coffee'
     ];
-
-    function updateYtFxStatusBadge(modeText, isDirect = false) {
-      const badge = document.getElementById('ytFxStatusBadge');
-      if (!badge) return;
-      badge.textContent = modeText;
-      badge.classList.toggle('direct', isDirect);
-    }
-
-    function toggleYoutubeFxBridge() {
-      ytFxBridgePreferred = !ytFxBridgePreferred;
-      if (!ytFxBridgePreferred) {
-        deactivateYoutubeAudioBridge();
-        updateYtFxStatusBadge('⚡ FX YT: Direct Mode', true);
-      } else if (currentYoutubeId) {
-        attachYoutubeAudioBridge(currentYoutubeId);
-      } else {
-        updateYtFxStatusBadge('🎛️ FX YT: WebAudio EQ', false);
-      }
-    }
-
-    function toggleYoutubeVocalCut() {
-      initAudioEngine();
-      if (!nodes.vocalCutYt) return;
-      const isActive = nodes.vocalCutYt.toggle();
-      const btn = document.getElementById('ytVocalCutBtn');
-      btn.style.background = isActive ? 'linear-gradient(135deg,#06b6d4,#2563eb)' : '';
-      btn.textContent = isActive ? '🎤 Vocal Cut YT: ON' : '🎤 Vocal Cut YT: OFF';
-      if (isActive) applyEqPreset('karaoke');
-    }
-
-    function deactivateYoutubeAudioBridge() {
-      ytStreamActive = false;
-      ytStreamAudio.pause();
-      ytStreamAudio.removeAttribute('src');
-      ytStreamAudio.load();
-
-      if (ytPlayer && ytApiReady && typeof ytPlayer.unMute === 'function') {
-        ytPlayer.unMute();
-        const vol = Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10));
-        ytPlayer.setVolume(isTalkoverActive ? 20 : vol);
-      }
-    }
-
-    async function attachYoutubeAudioBridge(videoId) {
-      if (!ytFxBridgePreferred || isSingerMode) {
-        deactivateYoutubeAudioBridge();
-        return;
-      }
-
-      initAudioEngine();
-      updateYtFxStatusBadge('⏳ Menghubungkan FX YT...', false);
-
-      let audioUrl = null;
-      for (const base of PIPED_INSTANCES) {
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3800);
-          const res = await fetch(`${base}/streams/${videoId}`, { signal: controller.signal });
-          clearTimeout(timer);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && Array.isArray(data.audioStreams) && data.audioStreams.length > 0) {
-              // Pilih stream audio kualitas terbaik yang didukung browser (m4a / webm)
-              const sorted = [...data.audioStreams].sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-              const best = sorted.find((s) => s.url) || sorted[0];
-              if (best && best.url) {
-                audioUrl = best.url;
-                break;
-              }
-            }
-          }
-        } catch (err) {
-          continue;
-        }
-      }
-
-      if (!audioUrl || currentYoutubeId !== videoId) {
-        deactivateYoutubeAudioBridge();
-        updateYtFxStatusBadge('⚡ FX YT: Direct (Tempo ON)', true);
-        return;
-      }
-
-      try {
-        ytStreamAudio.src = audioUrl;
-        applyPitchPreservation(ytStreamAudio);
-        ytStreamAudio.playbackRate = currentTempoRate;
-
-        const targetTime =
-          ytPlayer && ytApiReady && typeof ytPlayer.getCurrentTime === 'function'
-            ? ytPlayer.getCurrentTime() || 0
-            : 0;
-        if (targetTime > 0.3) {
-          ytStreamAudio.currentTime = targetTime;
-        }
-
-        await ytStreamAudio.play();
-        ytStreamActive = true;
-
-        // Mute video iframe agar tidak suara ganda; semua audio lewat WebAudio EQ
-        if (ytPlayer && ytApiReady && typeof ytPlayer.mute === 'function') {
-          ytPlayer.mute();
-        }
-        updateYtFxStatusBadge('🎛️ FX YT: WebAudio EQ AKTIF', false);
-      } catch (err) {
-        deactivateYoutubeAudioBridge();
-        updateYtFxStatusBadge('⚡ FX YT: Direct (Tempo ON)', true);
-      }
-    }
-
-    ytStreamAudio.addEventListener('error', () => {
-      if (ytStreamActive) {
-        deactivateYoutubeAudioBridge();
-        updateYtFxStatusBadge('⚡ FX YT: Direct (Tempo ON)', true);
-      }
-    });
-
-    // Penjaga sinkronisasi waktu detik antara Video YouTube & WebAudio Stream
-    setInterval(() => {
-      if (!ytStreamActive || !ytPlayer || !ytApiReady || typeof ytPlayer.getCurrentTime !== 'function') return;
-      const pState = ytPlayer.getPlayerState();
-      if (pState === YT.PlayerState.PLAYING) {
-        ytPlayer.mute();
-        if (ytStreamAudio.paused) {
-          ytStreamAudio.play().catch(() => {});
-        }
-        const vidTime = ytPlayer.getCurrentTime() || 0;
-        const audTime = ytStreamAudio.currentTime || 0;
-        if (Math.abs(vidTime - audTime) > 0.45) {
-          ytStreamAudio.currentTime = vidTime;
-        }
-      } else if (pState === YT.PlayerState.PAUSED && !ytStreamAudio.paused) {
-        ytStreamAudio.pause();
-      }
-    }, 500);
 
     function extractYoutubeId(input) {
       if (!input) return null;
@@ -3002,6 +3533,8 @@
     function onYouTubeIframeAPIReady() {
       if (isSingerMode) {
         initSingerYtPlayer();
+      } else if (isYtDeckSourceMode) {
+        initYtDeckSourcePlayer();
       } else {
         initYtApiPlayer(currentYoutubeId);
       }
@@ -3009,7 +3542,8 @@
 
     function initYtApiPlayer(videoId) {
       const vars = {
-        autoplay: 1,
+        autoplay: isRemoteMode ? 0 : 1,
+        mute: isRemoteMode ? 1 : 0,
         controls: 1,
         rel: 0,
         modestbranding: 1,
@@ -3027,35 +3561,38 @@
         events: {
           onReady: (event) => {
             ytApiReady = true;
-            event.target.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
+            if (isRemoteMode || ytTabFxConnected) {
+              event.target.mute();
+            } else {
+              event.target.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
+            }
             if (currentTempoRate !== 1.0 && typeof event.target.setPlaybackRate === 'function') {
               event.target.setPlaybackRate(currentTempoRate);
             }
             if (pendingYoutubeVideo) {
               event.target.loadVideoById(pendingYoutubeVideo);
               pendingYoutubeVideo = null;
-            } else if (videoId) {
+            } else if (videoId && !isRemoteMode) {
               event.target.playVideo();
             }
           },
           onStateChange: (event) => {
+            if (isRemoteMode) return;
             if (event.data === YT.PlayerState.PLAYING) {
               audioA.pause();
               audioB.pause();
+              if (ytTabFxConnected) {
+                event.target.mute();
+              }
               if (currentTempoRate !== 1.0 && typeof event.target.setPlaybackRate === 'function') {
                 event.target.setPlaybackRate(currentTempoRate);
               }
-              if (ytStreamActive) {
-                event.target.mute();
-                ytStreamAudio.currentTime = event.target.getCurrentTime() || 0;
-                ytStreamAudio.play().catch(() => {});
-              }
               broadcastYoutubeState(true);
+              broadcastFullHostState();
             } else if (event.data === YT.PlayerState.PAUSED) {
-              if (ytStreamActive) ytStreamAudio.pause();
               broadcastYoutubeState(false);
+              broadcastFullHostState();
             } else if (event.data === YT.PlayerState.ENDED) {
-              if (ytStreamActive) ytStreamAudio.pause();
               broadcastYoutubeState(false);
               if (autoMixEnabled && currentQueueIndex + 1 < queue.length) {
                 playNextFromQueue();
@@ -3066,63 +3603,51 @@
       });
     }
 
-    function renderDirectIframeFallback(videoId) {
-      const container = document.getElementById('ytPlayerContainer');
-      const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
-      container.innerHTML = `<iframe
-        id="ytFallbackFrame"
-        src="${embedUrl}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>`;
-      ytPlayer = null;
-      ytApiReady = false;
-    }
-
-    document.getElementById('ytVolSlider').addEventListener('input', (e) => {
-      initAudioEngine();
-      const val = parseInt(e.target.value, 10);
+    function setManualYtVol(val) {
+      document.getElementById('ytVolSlider').value = val;
       if (nodes.gainYt && audioCtx) {
         nodes.gainYt.gain.setTargetAtTime(val / 100, audioCtx.currentTime, 0.03);
       }
-      if (!ytStreamActive && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+      if (!ytTabFxConnected && ytPlayer && typeof ytPlayer.setVolume === 'function') {
         ytPlayer.setVolume(Math.min(100, val));
       }
+      broadcastFullHostState();
+    }
+
+    document.getElementById('ytVolSlider').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'SET_YT_VOL', val }, 80);
+        return;
+      }
+      initAudioEngine();
+      setManualYtVol(val);
     });
 
     function ytControl(action) {
+      if (isRemoteMode) {
+        sendRemoteCommand({ action: 'YT_CONTROL', ytAction: action });
+        return;
+      }
+
+      sendToYtDeckTab({ type: action.toUpperCase() });
+
       if (ytPlayer && ytApiReady && typeof ytPlayer.playVideo === 'function') {
         if (action === 'play') {
           audioA.pause();
           audioB.pause();
+          if (ytTabFxConnected) ytPlayer.mute();
           ytPlayer.playVideo();
-          if (ytStreamActive) ytStreamAudio.play().catch(() => {});
           broadcastYoutubeState(true);
         } else if (action === 'pause') {
           ytPlayer.pauseVideo();
-          if (ytStreamActive) ytStreamAudio.pause();
           broadcastYoutubeState(false);
         } else if (action === 'restart') {
           ytPlayer.seekTo(0);
+          if (ytTabFxConnected) ytPlayer.mute();
           ytPlayer.playVideo();
-          if (ytStreamActive) {
-            ytStreamAudio.currentTime = 0;
-            ytStreamAudio.play().catch(() => {});
-          }
           broadcastYoutubeState(true);
         }
-        return;
-      }
-
-      const frame = document.getElementById('ytFallbackFrame');
-      if (frame && frame.contentWindow) {
-        const func = action === 'play' ? 'playVideo' : action === 'pause' ? 'pauseVideo' : 'seekTo';
-        const args = action === 'restart' ? [0, true] : [];
-        if (action === 'play') {
-          audioA.pause();
-          audioB.pause();
-        }
-        frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
       }
     }
 
@@ -3133,31 +3658,121 @@
         return;
       }
 
+      if (isRemoteMode) {
+        document.getElementById('ytNowPlaying').textContent = `▶ Memutar di Host: ${title}`;
+        sendRemoteCommand({ action: 'PLAY_YT', videoId: cleanId, title });
+        return;
+      }
+
       currentYoutubeId = cleanId;
       currentYoutubeTitle = title;
       audioA.pause();
       audioB.pause();
-      deactivateYoutubeAudioBridge();
 
-      const banner = document.getElementById('ytNowPlaying');
-      banner.textContent = `▶ Memutar YT: ${title}`;
+      document.getElementById('ytNowPlaying').textContent = `▶ Memutar YT: ${title}`;
+
+      sendToYtDeckTab({
+        type: 'LOAD_VIDEO',
+        videoId: cleanId,
+        title,
+        time: 0,
+        rate: currentTempoRate,
+        autoplay: true
+      });
 
       if (ytPlayer && ytApiReady && typeof ytPlayer.loadVideoById === 'function') {
+        if (ytTabFxConnected) ytPlayer.mute();
         ytPlayer.loadVideoById(cleanId);
         ytPlayer.playVideo();
       } else if (window.YT && typeof YT.Player === 'function' && document.getElementById('ytPlayer')) {
         pendingYoutubeVideo = cleanId;
         initYtApiPlayer(cleanId);
-      } else {
-        renderDirectIframeFallback(cleanId);
       }
 
-      // Hubungkan stream audio YouTube ke WebAudio FX Engine
-      attachYoutubeAudioBridge(cleanId);
       broadcastYoutubeState(true);
+      broadcastFullHostState();
     }
 
-    /* --- PLAYER HP PENYANYI --- */
+    /* --- PLAYER KHUSUS TAB SUMBER AUDIO (?ytdeck=1) --- */
+    function initYtDeckSourcePlayer() {
+      const vars = {
+        autoplay: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1
+      };
+      if (window.location.protocol && window.location.protocol.startsWith('http')) {
+        vars.origin = window.location.origin;
+      }
+
+      ytDeckSourcePlayer = new YT.Player('ytDeckSourcePlayer', {
+        height: '100%',
+        width: '100%',
+        playerVars: vars,
+        events: {
+          onReady: (event) => {
+            ytDeckSourceReady = true;
+            event.target.unMute();
+            event.target.setVolume(100);
+            if (pendingSourceDeckCmd) {
+              executeYtDeckSourceCommand(pendingSourceDeckCmd);
+              pendingSourceDeckCmd = null;
+            }
+          }
+        }
+      });
+
+      if (ytBridgeChannel) {
+        ytBridgeChannel.onmessage = (ev) => executeYtDeckSourceCommand(ev.data);
+      }
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === 'pocketdj_yt_cmd' && ev.newValue) {
+          try {
+            executeYtDeckSourceCommand(JSON.parse(ev.newValue));
+          } catch (e) {}
+        }
+      });
+    }
+
+    function executeYtDeckSourceCommand(cmd) {
+      if (!cmd || !cmd.type) return;
+      if (!ytDeckSourceReady || !ytDeckSourcePlayer) {
+        pendingSourceDeckCmd = cmd;
+        return;
+      }
+
+      const overlay = document.getElementById('ytDeckWaitOverlay');
+      if (overlay) overlay.style.display = 'none';
+
+      if (cmd.type === 'LOAD_VIDEO' && cmd.videoId) {
+        document.getElementById('ytDeckSourceTitle').textContent = cmd.title || cmd.videoId;
+        ytDeckSourcePlayer.unMute();
+        ytDeckSourcePlayer.setVolume(100);
+        ytDeckSourcePlayer.loadVideoById({
+          videoId: cmd.videoId,
+          startSeconds: cmd.time || 0
+        });
+        if (cmd.rate && typeof ytDeckSourcePlayer.setPlaybackRate === 'function') {
+          setTimeout(() => ytDeckSourcePlayer.setPlaybackRate(cmd.rate), 400);
+        }
+      } else if (cmd.type === 'PLAY') {
+        ytDeckSourcePlayer.unMute();
+        ytDeckSourcePlayer.setVolume(100);
+        ytDeckSourcePlayer.playVideo();
+      } else if (cmd.type === 'PAUSE') {
+        ytDeckSourcePlayer.pauseVideo();
+      } else if (cmd.type === 'RESTART') {
+        ytDeckSourcePlayer.seekTo(0);
+        ytDeckSourcePlayer.playVideo();
+      } else if (cmd.type === 'SET_RATE' && cmd.rate) {
+        if (typeof ytDeckSourcePlayer.setPlaybackRate === 'function') {
+          ytDeckSourcePlayer.setPlaybackRate(cmd.rate);
+        }
+      }
+    }
+
+    /* --- PLAYER HP PENYANYI (?layar=XXXX) --- */
     function initSingerYtPlayer() {
       const vars = {
         autoplay: 1,
@@ -3263,10 +3878,6 @@
       }
     }
 
-    function exitSingerMode() {
-      window.location.href = window.location.origin + window.location.pathname;
-    }
-
     /* --- PENCARIAN YOUTUBE --- */
     function quickKaraokeAppend() {
       const inp = document.getElementById('ytSearchInput');
@@ -3299,7 +3910,7 @@
             <img src="https://i.ytimg.com/vi/${directId}/mqdefault.jpg" alt="thumb" />
             <div class="yt-item-info">
               <div class="yt-item-title">Link YouTube Dimuat (${directId})</div>
-              <div class="yt-item-sub">Terkirim otomatis ke layar penyanyi</div>
+              <div class="yt-item-sub">Tersinkron otomatis ke semua layar</div>
             </div>
             <button class="mini-btn" onclick="addYoutubeToQueue('${directId}', 'YouTube (${directId})')">+ Antrean</button>
           </div>
@@ -3378,7 +3989,7 @@
     };
 
     document.addEventListener('keydown', (e) => {
-      if (isSingerMode || e.target.tagName === 'INPUT') return;
+      if (isSingerMode || isYtDeckSourceMode || e.target.tagName === 'INPUT') return;
 
       if (deckMode === 'sound' && Object.prototype.hasOwnProperty.call(PAD_HOTKEY_MAP, e.code)) {
         e.preventDefault();
@@ -3406,14 +4017,16 @@
       }
     });
 
-    if (!isSingerMode) {
+    if (!isSingerMode && !isYtDeckSourceMode) {
       loadSoundPadsConfig();
       const savedMode = localStorage.getItem('pocketdj_deck_mode') || '2';
-      setDeckMode(savedMode, true);
-      loadSavedYoutubeQueue();
-      const savedPreset = localStorage.getItem('pocketdj_eq_preset') || 'flat';
-      applyEqPreset(savedPreset, true);
-      setTempoRate(1.0, true);
+      setDeckMode(savedMode, true, true);
+      if (!isRemoteMode) {
+        loadSavedYoutubeQueue();
+        const savedPreset = localStorage.getItem('pocketdj_eq_preset') || 'flat';
+        applyEqPreset(savedPreset, true);
+        setTempoRate(1.0, true);
+      }
     }
     initRealtimeSync();
   </script>
