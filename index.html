@@ -1423,7 +1423,7 @@
 
         <div class="yt-now-playing">
           <span id="ytNowPlaying" class="yt-now-title">Status YT: Siap — pilih lagu di bawah atau tempel link YouTube</span>
-          <span id="ytFxStatusBadge" class="yt-fx-status" onclick="connectYoutubeTabAudioFx()" title="Klik untuk hubungkan audio YouTube ke EQ & FX">
+          <span id="ytFxStatusBadge" class="yt-fx-status" onclick="handleYtStatusBadgeClick()" title="Status FX YouTube / Mute Preview">
             ⚡ FX YT: Direct
           </span>
         </div>
@@ -1494,6 +1494,8 @@
       ? remoteRoomParam.toUpperCase().trim()
       : localStorage.getItem('pocketdj_room_code') || String(Math.floor(1000 + Math.random() * 9000));
 
+    let remotePreviewMuted = true;
+
     if (isSingerMode) {
       document.getElementById('singerModeScreen').classList.add('active');
       document.getElementById('singerRoomLabel').textContent = roomCode;
@@ -1508,9 +1510,32 @@
       document.getElementById('multiShareBox').style.display = 'none';
       document.getElementById('localPlaylistToolbar').style.display = 'none';
       document.getElementById('audioText').textContent = 'Remote Mode (Audio di Host)';
+      const ytBadge = document.getElementById('ytFxStatusBadge');
+      if (ytBadge) ytBadge.textContent = '🔇 Preview HP: Muted';
     } else {
       localStorage.setItem('pocketdj_room_code', roomCode);
       document.getElementById('roomCodeDisplay').textContent = roomCode;
+    }
+
+    function handleYtStatusBadgeClick() {
+      if (isRemoteMode) {
+        remotePreviewMuted = !remotePreviewMuted;
+        const badge = document.getElementById('ytFxStatusBadge');
+        if (ytPlayer && ytApiReady) {
+          if (remotePreviewMuted) {
+            ytPlayer.mute();
+            badge.textContent = '🔇 Preview HP: Muted';
+            badge.classList.remove('active');
+          } else {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(70);
+            badge.textContent = '🔊 Preview HP: ON';
+            badge.classList.add('active');
+          }
+        }
+        return;
+      }
+      connectYoutubeTabAudioFx();
     }
 
     function exitSpecialMode() {
@@ -1618,6 +1643,7 @@
           document.getElementById('syncBadge').classList.add('active');
           document.getElementById('syncText').textContent = `Remote Sync: TERHUBUNG (${roomCode})`;
           mqttClient.subscribe(mqttFullStateTopic);
+          mqttClient.subscribe(mqttSingerTopic);
           requestFullSyncFromHost();
         } else {
           document.getElementById('syncBadge').classList.add('active');
@@ -1643,6 +1669,8 @@
           const data = JSON.parse(payload.toString());
           if (isSingerMode && topic === mqttSingerTopic) {
             applyRemoteStateToSinger(data);
+          } else if (isRemoteMode && topic === mqttSingerTopic) {
+            syncRemotePreviewYoutubePlayer(data);
           } else if (isRemoteMode && topic === mqttFullStateTopic) {
             applyHostSnapshotToRemote(data);
           } else if (!isSingerMode && !isRemoteMode && topic === mqttRemoteCmdTopic) {
@@ -1687,6 +1715,13 @@
         videoId: item.videoId || null
       }));
 
+      let ytTime = 0;
+      let ytIsPlaying = false;
+      if (ytPlayer && ytApiReady && typeof ytPlayer.getCurrentTime === 'function') {
+        ytTime = ytPlayer.getCurrentTime() || 0;
+        ytIsPlaying = ytPlayer.getPlayerState() === YT.PlayerState.PLAYING;
+      }
+
       const snapshot = {
         deckMode,
         isTalkoverActive,
@@ -1705,6 +1740,9 @@
         ytVocalCutActive,
         currentYoutubeId,
         currentYoutubeTitle,
+        ytTime,
+        ytIsPlaying,
+        ytSentAt: Date.now(),
         deckATitle: document.getElementById('titleA').textContent,
         deckBTitle: document.getElementById('titleB').textContent,
         deckAStatus: document.getElementById('statusA').textContent,
@@ -1730,6 +1768,66 @@
         }
       }
     }, 2500);
+
+    /* --- SINKRONISASI VIDEO PREVIEW YOUTUBE DI HP REMOTE (?remote=XXXX) --- */
+    let loadedRemoteYtId = null;
+    let pendingRemoteYtState = null;
+
+    function syncRemotePreviewYoutubePlayer(state) {
+      if (!isRemoteMode || !state || !state.videoId) return;
+
+      currentYoutubeId = state.videoId;
+      if (state.title) {
+        currentYoutubeTitle = state.title;
+        document.getElementById('ytNowPlaying').textContent = `▶ Host YT: ${state.title}`;
+      }
+
+      if (!ytApiReady || !ytPlayer || typeof ytPlayer.loadVideoById !== 'function') {
+        pendingRemoteYtState = state;
+        pendingYoutubeVideo = state.videoId;
+        return;
+      }
+
+      const remoteRate = state.rate || 1.0;
+      if (typeof ytPlayer.setPlaybackRate === 'function') {
+        try {
+          ytPlayer.setPlaybackRate(remoteRate);
+        } catch (e) {}
+      }
+
+      const elapsed = state.isPlaying
+        ? Math.max(0, ((Date.now() - (state.sentAt || Date.now())) / 1000) * remoteRate)
+        : 0;
+      const targetTime = (state.time || 0) + elapsed;
+
+      if (loadedRemoteYtId !== state.videoId) {
+        loadedRemoteYtId = state.videoId;
+        if (remotePreviewMuted) ytPlayer.mute();
+        ytPlayer.loadVideoById({
+          videoId: state.videoId,
+          startSeconds: targetTime
+        });
+        if (!state.isPlaying) {
+          setTimeout(() => {
+            if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+          }, 700);
+        }
+        return;
+      }
+
+      const localTime = typeof ytPlayer.getCurrentTime === 'function' ? ytPlayer.getCurrentTime() : 0;
+      if (Math.abs(localTime - targetTime) > 1.5 && typeof ytPlayer.seekTo === 'function') {
+        ytPlayer.seekTo(targetTime, true);
+      }
+
+      const pState = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+      if (state.isPlaying && pState !== YT.PlayerState.PLAYING && pState !== YT.PlayerState.BUFFERING) {
+        if (remotePreviewMuted) ytPlayer.mute();
+        ytPlayer.playVideo();
+      } else if (!state.isPlaying && pState === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      }
+    }
 
     /* --- SINKRONISASI SNAPSHOT DARI HOST KE HP REMOTE (?remote=XXXX) --- */
     function applyHostSnapshotToRemote(snap) {
@@ -1811,10 +1909,15 @@
       if (snap.deckAStatus) document.getElementById('statusA').textContent = snap.deckAStatus;
       if (snap.deckBStatus) document.getElementById('statusB').textContent = snap.deckBStatus;
 
-      if (snap.currentYoutubeTitle) {
-        currentYoutubeId = snap.currentYoutubeId;
-        currentYoutubeTitle = snap.currentYoutubeTitle;
-        document.getElementById('ytNowPlaying').textContent = `▶ Host YT: ${snap.currentYoutubeTitle}`;
+      if (snap.currentYoutubeId) {
+        syncRemotePreviewYoutubePlayer({
+          videoId: snap.currentYoutubeId,
+          title: snap.currentYoutubeTitle,
+          isPlaying: snap.ytIsPlaying,
+          time: snap.ytTime || 0,
+          rate: snap.tempoRate || 1.0,
+          sentAt: snap.ytSentAt || Date.now()
+        });
       }
 
       if (Array.isArray(snap.queue)) {
@@ -3542,7 +3645,7 @@
 
     function initYtApiPlayer(videoId) {
       const vars = {
-        autoplay: isRemoteMode ? 0 : 1,
+        autoplay: 1,
         mute: isRemoteMode ? 1 : 0,
         controls: 1,
         rel: 0,
@@ -3561,7 +3664,21 @@
         events: {
           onReady: (event) => {
             ytApiReady = true;
-            if (isRemoteMode || ytTabFxConnected) {
+            if (isRemoteMode) {
+              if (remotePreviewMuted) event.target.mute();
+              if (pendingRemoteYtState) {
+                const st = pendingRemoteYtState;
+                pendingRemoteYtState = null;
+                syncRemotePreviewYoutubePlayer(st);
+              } else if (pendingYoutubeVideo) {
+                loadedRemoteYtId = pendingYoutubeVideo;
+                event.target.loadVideoById(pendingYoutubeVideo);
+                pendingYoutubeVideo = null;
+              }
+              return;
+            }
+
+            if (ytTabFxConnected) {
               event.target.mute();
             } else {
               event.target.setVolume(Math.min(100, parseInt(document.getElementById('ytVolSlider').value, 10)));
@@ -3572,7 +3689,7 @@
             if (pendingYoutubeVideo) {
               event.target.loadVideoById(pendingYoutubeVideo);
               pendingYoutubeVideo = null;
-            } else if (videoId && !isRemoteMode) {
+            } else if (videoId) {
               event.target.playVideo();
             }
           },
@@ -3627,6 +3744,17 @@
     function ytControl(action) {
       if (isRemoteMode) {
         sendRemoteCommand({ action: 'YT_CONTROL', ytAction: action });
+        if (ytPlayer && ytApiReady && typeof ytPlayer.playVideo === 'function') {
+          if (action === 'play') {
+            if (remotePreviewMuted) ytPlayer.mute();
+            ytPlayer.playVideo();
+          } else if (action === 'pause') {
+            ytPlayer.pauseVideo();
+          } else if (action === 'restart') {
+            ytPlayer.seekTo(0);
+            ytPlayer.playVideo();
+          }
+        }
         return;
       }
 
@@ -3660,6 +3788,14 @@
 
       if (isRemoteMode) {
         document.getElementById('ytNowPlaying').textContent = `▶ Memutar di Host: ${title}`;
+        syncRemotePreviewYoutubePlayer({
+          videoId: cleanId,
+          title,
+          isPlaying: true,
+          time: 0,
+          rate: currentTempoRate,
+          sentAt: Date.now()
+        });
         sendRemoteCommand({ action: 'PLAY_YT', videoId: cleanId, title });
         return;
       }
